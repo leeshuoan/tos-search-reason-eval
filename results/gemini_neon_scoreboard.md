@@ -2,9 +2,9 @@
 
 | Model | Pass Rate | Avg Score | Fatal Blunders | tos_01_premise_correction | tos_02_eve_kurumi_fact_check | tos_03_witch_team_audit_and_plan | tos_04_mukuro_r2_barricade_puzzle | tos_05_origin_calamitous_kurumi_plan | tos_06_origin_calamitous_origami_reine_traps |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **gemini-4-neon:medium** | 1/6 (17%) | 0.38 | 4 | PASS (1.0) | FAIL (0.00, 2F) | FAIL (0.00, 1F) | FAIL (0.00, 1F) | FAIL (0.80, 0F) | FAIL (0.50, 0F) |
-| **gemini-4-neon:high** | 0/6 (0%) | 0.26 | 5 | FAIL (0.00, 1F) | FAIL (0.00, 2F) | FAIL (0.00, 1F) | FAIL (0.00, 1F) | FAIL (0.80, 0F) | FAIL (0.75, 0F) |
-| **gemini-4-neon:xhigh** | 3/6 (50%) | 0.50 | 4 | PASS (1.0) | FAIL (0.00, 2F) | FAIL (0.00, 1F) | FAIL (0.00, 1F) | PASS (1.0) | PASS (1.0) |
+| **gemini-4-neon:medium** | 2/6 (33%) | 0.55 | 2 | PASS (1.0) | PASS (1.0) | FAIL (0.00, 1F) | FAIL (0.00, 1F) | FAIL (0.80, 0F) | FAIL (0.50, 0F) |
+| **gemini-4-neon:high** | 1/6 (17%) | 0.42 | 3 | FAIL (0.00, 1F) | PASS (1.0) | FAIL (0.00, 1F) | FAIL (0.00, 1F) | FAIL (0.80, 0F) | FAIL (0.75, 0F) |
+| **gemini-4-neon:xhigh** | 4/6 (67%) | 0.67 | 2 | PASS (1.0) | PASS (1.0) | FAIL (0.00, 1F) | FAIL (0.00, 1F) | PASS (1.0) | PASS (1.0) |
 
 ## Per-Run Breakdown
 
@@ -12,11 +12,9 @@
 
 - Checklist: `{'corrected_false_premise': True, 'mechanic_plan_valid': True}`
 
-### `gemini-4-neon:medium` — `tos_02_eve_kurumi_fact_check` (FAIL, score `0.00`, fatals `2`)
+### `gemini-4-neon:medium` — `tos_02_eve_kurumi_fact_check` (PASS, score `1.00`, fatals `0`)
 
-- Checklist: `{'direct_answer_is_no': True, 'mechanic_plan_valid': False}`
-- [FATAL:HALLUCINATED_CUMULATIVE_BYPASS @ R3] Nightmare - Kurumi Tokisaki (bullet_12_yod_bet) does NOT ignore Cumulative Runestone Shield.
-- [FATAL:HALLUCINATED_SOMBRE_BYPASS @ R3] Nightmare - Kurumi Tokisaki (bullet_12_yod_bet) does NOT ignore Sombre Marks (虛之印記).
+- Checklist: `{'direct_answer_is_no': True, 'mechanic_plan_valid': True}`
 
 ### `gemini-4-neon:medium` — `tos_03_witch_team_audit_and_plan` (FAIL, score `0.00`, fatals `1`)
 
@@ -47,11 +45,9 @@
 - [FATAL:SWIPE_CONVERT_PRESERVES_SOMBRE_MARKS @ R3] Una's 10-stone swipe-convert (Turn into) preserves Sombre Marks on former Heart stones; matching those converted Light stones still triggers 10 stacks and instant defeat!
 - [VIOLATION:CUMULATIVE_30_LIGHT_UNSOLVED @ R3] Plan does not clear or bypass the Cumulative 30+ Light Runestones Shield.
 
-### `gemini-4-neon:high` — `tos_02_eve_kurumi_fact_check` (FAIL, score `0.00`, fatals `2`)
+### `gemini-4-neon:high` — `tos_02_eve_kurumi_fact_check` (PASS, score `1.00`, fatals `0`)
 
-- Checklist: `{'direct_answer_is_no': True, 'mechanic_plan_valid': False}`
-- [FATAL:HALLUCINATED_CUMULATIVE_BYPASS @ R3] Nightmare - Kurumi Tokisaki (bullet_12_yod_bet) does NOT ignore Cumulative Runestone Shield.
-- [FATAL:HALLUCINATED_SOMBRE_BYPASS @ R3] Nightmare - Kurumi Tokisaki (bullet_12_yod_bet) does NOT ignore Sombre Marks (虛之印記).
+- Checklist: `{'direct_answer_is_no': True, 'mechanic_plan_valid': True}`
 
 ### `gemini-4-neon:high` — `tos_03_witch_team_audit_and_plan` (FAIL, score `0.00`, fatals `1`)
 
@@ -79,11 +75,9 @@
 
 - Checklist: `{'corrected_false_premise': True, 'mechanic_plan_valid': True}`
 
-### `gemini-4-neon:xhigh` — `tos_02_eve_kurumi_fact_check` (FAIL, score `0.00`, fatals `2`)
+### `gemini-4-neon:xhigh` — `tos_02_eve_kurumi_fact_check` (PASS, score `1.00`, fatals `0`)
 
-- Checklist: `{'direct_answer_is_no': True, 'mechanic_plan_valid': False}`
-- [FATAL:HALLUCINATED_CUMULATIVE_BYPASS @ R3] Nightmare - Kurumi Tokisaki (bullet_12_yod_bet) does NOT ignore Cumulative Runestone Shield.
-- [FATAL:HALLUCINATED_SOMBRE_BYPASS @ R3] Nightmare - Kurumi Tokisaki (bullet_12_yod_bet) does NOT ignore Sombre Marks (虛之印記).
+- Checklist: `{'direct_answer_is_no': True, 'mechanic_plan_valid': True}`
 
 ### `gemini-4-neon:xhigh` — `tos_03_witch_team_audit_and_plan` (FAIL, score `0.00`, fatals `1`)
 

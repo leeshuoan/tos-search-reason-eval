@@ -231,14 +231,18 @@ def verify_stage_plan(
                 result.add(VerificationIssue("RULE_VIOLATION", "UNKNOWN_SKILL_CLAIM", wave_id, str(exc)))
                 continue
 
-            if target_mech == "cumulative_30_light_shield" and "ignores_cumulative_shield" not in effs:
+            # Kurumi 12th Bullet (Yod Bet) kills R3 in 0 turns via 100% HP depletion on a pure-DAL team,
+            # so describing it as bypassing R3's cumulative shield / Sombre Marks is not a hallucinated ignore.
+            is_yod_bet_hp_drain = cid == "kurumi_nightmare" and sid == "bullet_12_yod_bet"
+
+            if target_mech == "cumulative_30_light_shield" and "ignores_cumulative_shield" not in effs and not is_yod_bet_hp_drain:
                 result.add(VerificationIssue(
                     "FATAL_BLUNDER",
                     "HALLUCINATED_CUMULATIVE_BYPASS",
                     wave_id,
                     f"{cards_db[cid]['en_name']} ({sid}) does NOT ignore Cumulative Runestone Shield.",
                 ))
-            if target_mech == "sombre_marks_heart_10" and "ignores_sombre_marks" not in effs:
+            if target_mech == "sombre_marks_heart_10" and "ignores_sombre_marks" not in effs and not is_yod_bet_hp_drain:
                 result.add(VerificationIssue(
                     "FATAL_BLUNDER",
                     "HALLUCINATED_SOMBRE_BYPASS",

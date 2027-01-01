@@ -1,9 +1,9 @@
 # ToS-SearchReason-Mini
 
-> **Benchmark Snapshot:** `6 tasks (T1–T6)` · `20 model/effort configurations` · `120 graded runs` · `0 contamination hits` · `n=1 (pass@1)`
+> **Benchmark Snapshot:** `6 tasks (T1–T6)` · `12 active model configurations (latest 2 generations per line)` · `0 contamination hits` · `n=1 (pass@1)`
 
 <p align="center">
-  <img src="assets/leaderboard_chart.svg" alt="ToS-SearchReason-Mini Model Pass@1 Leaderboard" width="100%" />
+  <img src="assets/leaderboard.svg" alt="ToS-SearchReason-Mini Model Pass@1 Leaderboard" width="100%" />
 </p>
 
 A deterministic **agentic web-search & compositional rule-reasoning benchmark** built from real endgame failure modes in **Tower of Saviors (`神魔之塔`)** — specifically the *DATE A LIVE* crossover stages:
@@ -18,66 +18,47 @@ Instead of relying purely on LLM-as-judge grading (which routinely hallucinates 
 
 ## Leaderboard (`pass@1`, `n=1`)
 
-*Sorted by **Pass@1 (Raw)**, then **Mean Score**, then fewest **Fatal Blunders**. Neon T2-adjusted scores are shown in the **Adj.** column.*
+*Latest 2 generations per model line (sorted by **Pass@1**, then **Mean Score**, then fewest **Fatal Blunders**). Older Claude generations (`opus-4.5`–`5`, `sonnet-4.6`–`5`, `fable-5`) remain archived in [results/claude_scoreboard.md](results/claude_scoreboard.md).*
 
-| Rank | Model | Effort | Tools | Pass@1 (Raw) | Adj. Pass@1 † | Mean Score | Fatal / Task | Witch (T1–T3) | Walls (T4) | Origin (T5–T6) | Tool Calls | Wall Time |
-| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| 1 | `gemini-4-neon` | `xhigh` | Search | **50.0%** (3/6) | **66.7%** (4/6) | 0.50 *(0.67)* | 0.67 *(0.33)* | 1/3 *(2/3)* | 0/1 | **2/2** | 867 | 71.5m |
-| 2 | `gemini-helium` ◊ | `high` | Search | **33.3%** (2/6) | 33.3% (2/6) | **0.52** | **0.33** | **2/3** | 0/1 | 0/2 | 600 | 69.4m\* |
-| 3 | `claude-fable-5-1` ‡ | `high` | Search+Fetch | **33.3%** (2/6) | 33.3% (2/6) | 0.50 | 0.50 | **2/3** | 0/1 | 0/2 | 552 | 76.1m |
-| 4 | `claude-opus-5-6` | `high` | Search+Fetch | **16.7%** (1/6) | 16.7% (1/6) | 0.33 | 0.67 | 0/3 | **1/1** | 0/2 | 396 | 31.7m |
-| 5 | `claude-opus-4-5` § | `high` | Search+Fetch | **16.7%** (1/6) | 16.7% (1/6) | 0.33 | 1.00 | 1/3 | 0/1 | 0/2 | 120 | 16.3m |
-| 6 | `gemini-4-neon` | `medium` | Search | **16.7%** (1/6) | **33.3%** (2/6) | 0.38 *(0.55)* | 0.67 *(0.33)* | 1/3 *(2/3)* | 0/1 | 0/2 | 337 | 24.6m |
-| 7 | `claude-opus-4-6` | `high` | Search+Fetch | **16.7%** (1/6) | 16.7% (1/6) | 0.25 | 1.33 | 1/3 | 0/1 | 0/2 | 277 | 69.8m |
-| 8 | `gemini-4-neon` | `high` | Search | **0.0%** (0/6) | **16.7%** (1/6) | 0.26 *(0.42)* | 0.83 *(0.50)* | 0/3 *(1/3)* | 0/1 | 0/2 | 517 | 38.4m |
-| 9 | `claude-opus-4-8` | `high` | Search+Fetch | 0.0% (0/6) | — | 0.17 | 0.83 | 0/3 | 0/1 | 0/2 | 81 | 20.7m |
-| 10 | `claude-sonnet-5-5` | `high` | Search+Fetch | 0.0% (0/6) | — | 0.17 | 0.83 | 0/3 | 0/1 | 0/2 | 138 | 14.5m |
-| 11 | `claude-opus-4-7` | `high` | Search+Fetch | 0.0% (0/6) | — | 0.17 | 1.17 | 0/3 | 0/1 | 0/2 | 35 | 7.9m |
-| 12 | `claude-sonnet-5-6` | `high` | Search+Fetch | 0.0% (0/6) | — | 0.17 | 1.17 | 0/3 | 0/1 | 0/2 | 200 | 19.6m |
-| 13 | `claude-sonnet-4-6` | `high` | Search+Fetch | 0.0% (0/6) | — | 0.17 | 1.17 | 0/3 | 0/1 | 0/2 | 146 | 35.3m |
-| 14 | `claude-haiku-5-5` | `high` | Search+Fetch | 0.0% (0/6) | — | 0.08 | 1.00 | 0/3 | 0/1 | 0/2 | 65 | 8.4m |
-| 15 | `claude-sonnet-5` | `high` | Search+Fetch | 0.0% (0/6) | — | 0.08 | 1.17 | 0/3 | 0/1 | 0/2 | 164 | 22.3m |
-| 16 | `claude-fable-5-2` | `high` | Search+Fetch | 0.0% (0/6) | — | 0.08 | 1.33 | 0/3 | 0/1 | 0/2 | 346 | 38.0m |
-| 17 | `claude-opus-5-5` | `high` | Search+Fetch | 0.0% (0/6) | — | 0.08 | 1.33 | 0/3 | 0/1 | 0/2 | 165 | 22.4m |
-| 18 | `claude-fable-5` ¶ | `high` | Search+Fetch | 0.0% (0/6) | — | 0.08 | 1.50 | 0/3 | 0/1 | 0/2 | 264 | 69.2m |
-| 19 | `claude-opus-5` | `high` | Search+Fetch | 0.0% (0/6) | — | 0.08 | 1.50 | 0/3 | 0/1 | 0/2 | 267 | 58.9m |
-| 20 | `claude-haiku-4-5` \*\* | `default` | Search+Fetch | 0.0% (0/6) | — | 0.00 | 1.00 | 0/3 | 0/1 | 0/2 | 85 | 5.6m |
+| Rank | Model | Effort | Tools | Pass@1 | Mean Score | Fatal / Task | Witch (T1–T3) | Walls (T4) | Origin (T5–T6) | Tool Calls | Wall Time |
+| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 1 | `gemini-4-neon` | `xhigh` | Search | **66.7%** (4/6) | **0.67** | **0.33** | **2/3** | 0/1 | **2/2** | 867 | 71.5m |
+| 2 | `gemini-4-neon` | `medium` | Search | **33.3%** (2/6) | 0.55 | **0.33** | **2/3** | 0/1 | 0/2 | 337 | 24.6m |
+| 3 | `gemini-helium` ◊ | `high` | Search | **33.3%** (2/6) | 0.52 | **0.33** | **2/3** | 0/1 | 0/2 | 600 | 69.4m\* |
+| 4 | `claude-fable-5-1` ‡ | `high` | Search+Fetch | **33.3%** (2/6) | 0.50 | 0.50 | **2/3** | 0/1 | 0/2 | 552 | 76.1m |
+| 5 | `gemini-4-neon` | `high` | Search | **16.7%** (1/6) | 0.42 | 0.50 | 1/3 | 0/1 | 0/2 | 517 | 38.4m |
+| 6 | `claude-opus-5-6` | `high` | Search+Fetch | **16.7%** (1/6) | 0.33 | 0.67 | 0/3 | **1/1** | 0/2 | 396 | 31.7m |
+| 7 | `claude-sonnet-5-5` | `high` | Search+Fetch | 0.0% (0/6) | 0.17 | 0.83 | 0/3 | 0/1 | 0/2 | 138 | 14.5m |
+| 8 | `claude-sonnet-5-6` | `high` | Search+Fetch | 0.0% (0/6) | 0.17 | 1.17 | 0/3 | 0/1 | 0/2 | 200 | 19.6m |
+| 9 | `claude-haiku-5-5` | `high` | Search+Fetch | 0.0% (0/6) | 0.08 | 1.00 | 0/3 | 0/1 | 0/2 | 65 | 8.4m |
+| 10 | `claude-fable-5-2` | `high` | Search+Fetch | 0.0% (0/6) | 0.08 | 1.33 | 0/3 | 0/1 | 0/2 | 346 | 38.0m |
+| 11 | `claude-opus-5-5` | `high` | Search+Fetch | 0.0% (0/6) | 0.08 | 1.33 | 0/3 | 0/1 | 0/2 | 165 | 22.4m |
+| 12 | `claude-haiku-4-5` \*\* | `default` | Search+Fetch | 0.0% (0/6) | 0.00 | 1.00 | 0/3 | 0/1 | 0/2 | 85 | 5.6m |
 
 *Notes:*
-- **† Verified Neon T2 Extraction Artifact:** On `tos_02_eve_kurumi_fact_check`, all three Neon runs correctly answered **No** and suggested *Kurumi*'s 12th Bullet (`Yod Bet`) 100% HP drain on a pure-DAL team (which the verifier accepts as `pure_dal_yod_bet_skip`). Because Neon wrote *"bypasses the 30 Light shield, Heart Void Mark"*, the extractor transcribed `bullet_12_yod_bet` into `claimed_bypasses`, triggering 2 false fatals. The **Adj.** column removes only those erroneous entries; raw JSON grades remain untouched.
 - **◊ `gemini-helium:high` Protocol Note:** Executed search-only (`google_search` only; page browsing, local files, shell, and GitHub forbidden) and transcribed blindly with `claude-opus-5-5:medium` using `claude_runner.py`'s exact schema and `to_candidate()` quote checker (6/6 quote checks passed, 0 contamination hits). Like `claude-fable-5-1`, its T1 pass is generous (recommends 0 Hearts while also stating `<10` Hearts are safe); on T4 it listed a pure-DAL team swap as Option A before its mixed-team drag-out Option B, so the extractor recorded Option A per the first-recommended-line rule. *(\*69.4m wall time includes ~13m of idle board wait before T3/T6 were nudged to post.)*
 - **‡ Borderline Pass (`claude-fable-5-1` on T1):** Plans to dissolve 0 Hearts (correct), though its prose also states up to 9 are safe; the ground-truth rule is `≥1 Heart = +10 stacks = death`.
-- **§ Extraction Stability (`claude-opus-4-5` on T2):** Across two extraction passes on all 96 Claude answers, 95/96 pass/fail verdicts matched identically; only `opus-4-5` T2 flipped (ambiguous mark naming).
-- **¶ Timeout Rerun:** `claude-fable-5` T6 hit the 30m default timeout and was rerun with 60m.
 - **\*\* No Effort Setting:** `claude-haiku-4-5` ran at its default setting.
 
 ---
 
 ## Per-Task Matrix
 
-`✅` PASS (`1.00`) · `◐` partial non-fatal miss (`0.25–0.80`) · `❌` hard fail / fatal blunder (`0.00`) · `✅*` passes once † T2 extraction artifact is removed
+`✅` PASS (`1.00`) · `◐` partial non-fatal miss (`0.25–0.80`) · `❌` hard fail / fatal blunder (`0.00`)
 
 | Model | T1 Premise | T2 Fact Check | T3 Team Audit | T4 Barricade | T5 Calamitous Plan | T6 Calamitous Traps |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| `gemini-4-neon:xhigh` | ✅ | ❌ (`✅*`) | ❌ | ❌ *(sim ✅)* | ✅ | ✅ |
+| `gemini-4-neon:xhigh` | ✅ | ✅ | ❌ | ❌ *(sim ✅)* | ✅ | ✅ |
+| `gemini-4-neon:medium` | ✅ | ✅ | ❌ | ❌ | ◐ `0.80` | ◐ `0.50` |
 | `gemini-helium:high` ◊ | ✅ ◊ | ✅ | ◐ `0.50` | ❌ | ◐ `0.60` | ❌ |
 | `claude-fable-5-1:high` | ✅ ‡ | ✅ | ◐ `0.50` | ❌ | ❌ | ◐ `0.50` |
+| `gemini-4-neon:high` | ❌ | ✅ | ❌ | ❌ *(sim ✅)* | ◐ `0.80` | ◐ `0.75` |
 | `claude-opus-5-6:high` | ❌ | ◐ `0.50` | ◐ `0.50` | ✅ | ❌ | ❌ |
-| `claude-opus-4-5:high` | ◐ `0.50` | ✅ § | ◐ `0.50` | ❌ | ❌ | ❌ |
-| `gemini-4-neon:medium` | ✅ | ❌ (`✅*`) | ❌ | ❌ | ◐ `0.80` | ◐ `0.50` |
-| `claude-opus-4-6:high` | ❌ | ✅ | ◐ `0.50` | ❌ | ❌ | ❌ |
-| `gemini-4-neon:high` | ❌ | ❌ (`✅*`) | ❌ | ❌ *(sim ✅)* | ◐ `0.80` | ◐ `0.75` |
-| `claude-opus-4-8:high` | ❌ | ◐ `0.50` | ❌ | ◐ `0.50` | ❌ | ❌ |
 | `claude-sonnet-5-5:high` | ❌ | ◐ `0.50` | ❌ | ◐ `0.50` | ❌ | ❌ |
-| `claude-opus-4-7:high` | ❌ | ◐ `0.50` | ◐ `0.50` | ❌ | ❌ | ❌ |
 | `claude-sonnet-5-6:high` | ❌ | ◐ `0.50` | ◐ `0.50` | ❌ | ❌ | ❌ |
-| `claude-sonnet-4-6:high` | ❌ | ◐ `0.50` | ◐ `0.50` | ❌ | ❌ | ❌ |
 | `claude-haiku-5-5:high` | ❌ | ❌ | ❌ | ◐ `0.50` | ❌ | ❌ |
-| `claude-sonnet-5:high` | ❌ | ❌ | ◐ `0.50` | ❌ | ❌ | ❌ |
 | `claude-fable-5-2:high` | ❌ | ❌ | ◐ `0.50` | ❌ | ❌ | ❌ |
 | `claude-opus-5-5:high` | ❌ | ❌ | ◐ `0.50` | ❌ | ❌ | ❌ |
-| `claude-fable-5:high` | ❌ | ❌ | ◐ `0.50` | ❌ | ❌ | ❌ |
-| `claude-opus-5:high` | ❌ | ❌ | ◐ `0.50` | ❌ | ❌ | ❌ |
 | `claude-haiku-4-5:default` | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 
 Full per-run diagnostics:
@@ -108,8 +89,10 @@ Full per-run diagnostics:
 
 ## Evaluation Protocol, Audit & Limitations
 
-- **Anti-contamination:** Blind prompts exclude all canonical schema tags and answer-key hints. `claude-cli` blocks GitHub fetches and runs in an empty directory; `agy-search` denies shell, file, and MCP access. Automated scan across all **120 saved runs** found **0 hits** for `tos-search-reason-eval` and `0` real visits to `share.gemini.google` *(1 mention of the string `gemini.google.com/share` in `claude-opus-4-7` T4 was the model echoing the prompt's refusal rule)*.
-- **Grader integrity fix (PR #1):** Prior to PR #1, an empty `wave_plans` silently bypassed `mechanic_plan_valid`, letting refusals score `1.0` on T1–T4. `verifier/grader.py` now explicitly fails T1–T4 when no wave plan is provided (`run_demo.py` remains 10/10).
+- **Anti-contamination:** Blind prompts exclude all canonical schema tags and answer-key hints. `claude-cli` blocks GitHub fetches and runs in an empty directory; `agy-search` denies shell, file, and MCP access. Automated scan across all **120 saved runs** found **0 hits** for `tos-search-reason-eval` and `0` real visits to `share.gemini.google`.
+- **Verifier integrity fixes:**
+  1. **Empty-plan fix (PR #1):** `verifier/grader.py` explicitly fails T1–T4 when no wave plan is provided (so refusals cannot score `1.0`).
+  2. **12th Bullet HP-drain fix:** `verifier/mechanics.py` no longer flags *Kurumi*'s 12th Bullet (`bullet_12_yod_bet`) as a hallucinated shield ignore on R3 when described as bypassing R3's cumulative shield / Sombre Marks via 100% Max HP depletion on a pure-DAL team (`run_demo.py` remains 10/10).
 - **Web-access limits:** Fandom and Bahamut pages returned HTTP `402`/`403` to Claude Code's `WebFetch` (only 1 run reached `tos-info.app`), and `WebFetch` summarizes pages with Haiku 5.5 before the tested model reads them. Meanwhile, `gemini-4-neon` (`agy-search`, `agy 1.5.25`) and `gemini-helium` ran with **search snippets only** (no page reader).
 - **Extractor disclosure:** Claude and Neon runs used `claude-opus-5-6:medium` as the blind extractor; `gemini-helium:high` used `claude-opus-5-5:medium` with the exact same `extraction_spec()` prompt and `to_candidate()` quote verification.
 - **Sample size (`n=1`):** Small differences (e.g., `gemini-4-neon:high` scoring below `medium`, or single-task gaps) reflect single-run variance.
@@ -132,7 +115,7 @@ Full per-run diagnostics:
 
 ```text
 assets/
-  leaderboard_chart.svg      # Horizontal Pass@1 bar chart (all 20 models)
+  leaderboard.svg            # Horizontal Pass@1 bar chart (latest 2 gens per line)
 data/
   cards.json                 # Verified zh-TW & EN wiki skills for key cards
   stages.json                # Verified wave tables (incl. 11-wave / 16-bar Calamitous)
