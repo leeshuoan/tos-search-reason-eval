@@ -1,5 +1,11 @@
 # ToS-SearchReason-Mini
 
+> **Benchmark Snapshot:** `6 tasks` · `24 model/effort configurations` · `134 graded runs` · `0 contamination hits` · `n=1 (pass@1)`
+
+<p align="center">
+  <img src="assets/leaderboard_chart.svg" alt="ToS-SearchReason-Mini Model Pass@1 Leaderboard" width="100%" />
+</p>
+
 A deterministic **agentic web-search & compositional rule-reasoning benchmark** built from real endgame failure modes in **Tower of Saviors (`神魔之塔`)** — specifically the *DATE A LIVE* crossover stages:
 
 1. **Witch of a Thousand Faces** (`千變萬化的贋造魔女`) — T1–T3
@@ -7,8 +13,6 @@ A deterministic **agentic web-search & compositional rule-reasoning benchmark** 
 3. **The Origin of All Spirits – Calamitous** (`一切精靈的起源災厄級`) — T5–T6
 
 Instead of relying purely on LLM-as-judge grading (which routinely hallucinates niche ToS mechanics), every task is graded by a **deterministic mechanic-interaction verifier** (`verifier/mechanics.py`), a **5×6 Lithic Barricade board simulator**, and a **hard-fail rubric** where any fatal rule blunder caps task score at `0.00`.
-
-> **Benchmark Snapshot:** `6 tasks` · `24 model/effort configurations` · `134 graded runs` · `0 contamination hits` · `n=1 (pass@1)`
 
 ---
 
