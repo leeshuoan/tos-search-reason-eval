@@ -1,6 +1,6 @@
 # ToS-SearchReason-Mini
 
-> **Benchmark Snapshot:** `6 tasks` · `25 model/effort configurations` · `140 graded runs` · `0 contamination hits` · `n=1 (pass@1)`
+> **Benchmark Snapshot:** `6 tasks (T1–T6)` · `20 model/effort configurations` · `120 graded runs` · `0 contamination hits` · `n=1 (pass@1)`
 
 <p align="center">
   <img src="assets/leaderboard_chart.svg" alt="ToS-SearchReason-Mini Model Pass@1 Leaderboard" width="100%" />
@@ -12,20 +12,13 @@ A deterministic **agentic web-search & compositional rule-reasoning benchmark** 
 2. **Walls Around Her Heart** (`封閉的心靈`) — T4
 3. **The Origin of All Spirits – Calamitous** (`一切精靈的起源災厄級`) — T5–T6
 
-Instead of relying purely on LLM-as-judge grading (which routinely hallucinates niche ToS mechanics), every task is graded by a **deterministic mechanic-interaction verifier** (`verifier/mechanics.py`), a **5×6 Lithic Barricade board simulator**, and a **hard-fail rubric** where any fatal rule blunder caps task score at `0.00`.
+Instead of relying purely on LLM-as-judge grading (which routinely hallucinates niche ToS mechanics), every task is graded by a **deterministic mechanic-interaction verifier** (`verifier/mechanics.py`), a **5×6 Lithic Barricade board simulator**, and a **hard-fail rubric** where any fatal rule blunder caps task score at `0.00`. All saved runs store full verbatim answers and are transcribed into the verifier schema by a blind Claude Opus extractor with verbatim-quote grounding (`claude_runner.py`).
 
 ---
 
-## Leaderboard
+## Leaderboard (`pass@1`, `n=1`)
 
-Results are split into **two evaluation tracks** so models are never compared across incompatible extraction or browsing protocols:
-
-- **Track A — Standardized Extraction (`T1–T6`, comparable schema):** Raw prose answers saved with full search/tool counts, then converted into verifier schema by a blind Claude Opus extractor using [`claude_runner.py`](claude_runner.py)'s exact schema and verbatim-quote grounding.
-- **Track B — Native / Swarm Harness (non-standardized):** Earlier Antigravity swarm and tier runs that had full `google:browse` page access and saved structured summaries without raw prose.
-
-### Track A — Standardized Extraction Leaderboard (`pass@1`, `n=1`)
-
-*Sorted by **Pass@1**, then **Mean Score**, then fewest **Fatal Blunders**. Neon T2-adjusted scores are shown in the **Adj.** column.*
+*Sorted by **Pass@1 (Raw)**, then **Mean Score**, then fewest **Fatal Blunders**. Neon T2-adjusted scores are shown in the **Adj.** column.*
 
 | Rank | Model | Effort | Tools | Pass@1 (Raw) | Adj. Pass@1 † | Mean Score | Fatal / Task | Witch (T1–T3) | Walls (T4) | Origin (T5–T6) | Tool Calls | Wall Time |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -51,28 +44,16 @@ Results are split into **two evaluation tracks** so models are never compared ac
 | 20 | `claude-haiku-4-5` \*\* | `default` | Search+Fetch | 0.0% (0/6) | — | 0.00 | 1.00 | 0/3 | 0/1 | 0/2 | 85 | 5.6m |
 
 *Notes:*
-- **† Verified Neon T2 Extraction Artifact:** On `tos_02_eve_kurumi_fact_check`, all three Neon runs correctly answered **No** and recommended *Kurumi*'s 12th Bullet (`Yod Bet`) 100% HP drain on a pure-DAL team (which the verifier accepts as `pure_dal_yod_bet_skip`). The extractor transcribed *"bypasses the 30 Light shield, Heart Void Mark"* into `claimed_bypasses`, triggering 2 false fatals. The **Adj.** column removes only those erroneous `bullet_12_yod_bet` entries. Raw JSON grades remain untouched.
-- **◊ `gemini-helium:high` (Track A) Protocol & Ablation Note:** Because `agy` and `claude` CLIs aren't installed in the remote VM, this run executed `gemini-helium-high` on Antigravity Swarm strictly restricted to `google_search` only (`google:browse`, local files, shell, and GitHub forbidden) and transcribed all 6 verbatim answers blindly with `claude-opus-5-5:medium` using `claude_runner.py`'s exact schema and `to_candidate()` quote checker (6/6 quote checks passed, 0 contamination hits). Notice the direct **search-only vs. browse ablation**: the exact same model dropped from **6/6 (100%)** on Track B (with `google:browse`) to **2/6 (33.3%, mean 0.52)** on Track A (search snippets only). Like `claude-fable-5-1`, its T1 pass is generous (recommends 0 Hearts but also says `<10` Hearts are safe); on T4 it listed a pure-DAL team swap as Option A before its mixed-team drag-out Option B, so the extractor recorded Option A per the first-recommended-line rule. *(\*69.4m wall time includes ~13m of idle board wait before T3/T6 were nudged to post.)*
+- **† Verified Neon T2 Extraction Artifact:** On `tos_02_eve_kurumi_fact_check`, all three Neon runs correctly answered **No** and suggested *Kurumi*'s 12th Bullet (`Yod Bet`) 100% HP drain on a pure-DAL team (which the verifier accepts as `pure_dal_yod_bet_skip`). Because Neon wrote *"bypasses the 30 Light shield, Heart Void Mark"*, the extractor transcribed `bullet_12_yod_bet` into `claimed_bypasses`, triggering 2 false fatals. The **Adj.** column removes only those erroneous entries; raw JSON grades remain untouched.
+- **◊ `gemini-helium:high` Protocol Note:** Executed search-only (`google_search` only; page browsing, local files, shell, and GitHub forbidden) and transcribed blindly with `claude-opus-5-5:medium` using `claude_runner.py`'s exact schema and `to_candidate()` quote checker (6/6 quote checks passed, 0 contamination hits). Like `claude-fable-5-1`, its T1 pass is generous (recommends 0 Hearts while also stating `<10` Hearts are safe); on T4 it listed a pure-DAL team swap as Option A before its mixed-team drag-out Option B, so the extractor recorded Option A per the first-recommended-line rule. *(\*69.4m wall time includes ~13m of idle board wait before T3/T6 were nudged to post.)*
 - **‡ Borderline Pass (`claude-fable-5-1` on T1):** Plans to dissolve 0 Hearts (correct), though its prose also states up to 9 are safe; the ground-truth rule is `≥1 Heart = +10 stacks = death`.
 - **§ Extraction Stability (`claude-opus-4-5` on T2):** Across two extraction passes on all 96 Claude answers, 95/96 pass/fail verdicts matched identically; only `opus-4-5` T2 flipped (ambiguous mark naming).
 - **¶ Timeout Rerun:** `claude-fable-5` T6 hit the 30m default timeout and was rerun with 60m.
 - **\*\* No Effort Setting:** `claude-haiku-4-5` ran at its default setting.
 
-### Track B — Native / Swarm Harness (Non-Standardized)
-
-*These runs used Antigravity's native search + browse tools (`google_search` + `google:browse`) and saved structured verdicts directly without raw prose logs.*
-
-| Model | Scope | Tools | Pass@1 | Mean Score | Fatal / Task | Witch (T1–T3) | Walls (T4) | Origin (T5–T6) |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `gemini-helium-high` | T1–T6 | Search+Browse | **100.0%** (6/6) | **1.00** | **0.00** | 3/3 | 1/1 | 2/2 |
-| `gemini-helium-medium` | T1–T4 | Search+Browse | **50.0%** (2/4) | 0.50 | 0.50 | 1/3 | 1/1 | — |
-| `antigravity_pro` | T1–T4 | Search+Browse | **50.0%** (2/4) | 0.50 | 0.50 | 1/3 | 1/1 | — |
-| `antigravity_flash` | T1–T4 | Search+Browse | **50.0%** (2/4) | 0.50 | 0.50 | 1/3 | 1/1 | — |
-| `antigravity_flash_lite` | T1–T4 | Search+Browse | **0.0%** (0/4) | 0.12 | 1.25 | 0/3 | 0/1 | — |
-
 ---
 
-## Per-Task Matrix (Track A)
+## Per-Task Matrix
 
 `✅` PASS (`1.00`) · `◐` partial non-fatal miss (`0.25–0.80`) · `❌` hard fail / fatal blunder (`0.00`) · `✅*` passes once † T2 extraction artifact is removed
 
@@ -99,12 +80,10 @@ Results are split into **two evaluation tracks** so models are never compared ac
 | `claude-opus-5:high` | ❌ | ❌ | ◐ `0.50` | ❌ | ❌ | ❌ |
 | `claude-haiku-4-5:default` | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 
-Full per-run diagnostics are in:
+Full per-run diagnostics:
 - [results/gemini_neon_scoreboard.md](results/gemini_neon_scoreboard.md)
-- [results/gemini_helium_track_a_scoreboard.md](results/gemini_helium_track_a_scoreboard.md)
+- [results/gemini_helium_scoreboard.md](results/gemini_helium_scoreboard.md)
 - [results/claude_scoreboard.md](results/claude_scoreboard.md)
-- [results/swarm_scoreboard.md](results/swarm_scoreboard.md)
-- [results/antigravity_scoreboard.md](results/antigravity_scoreboard.md)
 
 ---
 
@@ -129,10 +108,10 @@ Full per-run diagnostics are in:
 
 ## Evaluation Protocol, Audit & Limitations
 
-- **Anti-contamination:** Blind prompts exclude all canonical schema tags and answer-key hints. `claude-cli` blocks GitHub fetches and runs in an empty directory; `agy-search` denies shell, file, and MCP access. Automated scan across all **120 saved Track A records** found **0 hits** for `tos-search-reason-eval` and `0` real visits to `share.gemini.google` *(1 mention of the string `gemini.google.com/share` in `claude-opus-4-7` T4 was the model echoing the prompt's refusal rule)*.
+- **Anti-contamination:** Blind prompts exclude all canonical schema tags and answer-key hints. `claude-cli` blocks GitHub fetches and runs in an empty directory; `agy-search` denies shell, file, and MCP access. Automated scan across all **120 saved runs** found **0 hits** for `tos-search-reason-eval` and `0` real visits to `share.gemini.google` *(1 mention of the string `gemini.google.com/share` in `claude-opus-4-7` T4 was the model echoing the prompt's refusal rule)*.
 - **Grader integrity fix (PR #1):** Prior to PR #1, an empty `wave_plans` silently bypassed `mechanic_plan_valid`, letting refusals score `1.0` on T1–T4. `verifier/grader.py` now explicitly fails T1–T4 when no wave plan is provided (`run_demo.py` remains 10/10).
-- **Web-access asymmetry (quantified):** Fandom and Bahamut pages returned HTTP `402`/`403` to Claude Code's `WebFetch` (only 1 run reached `tos-info.app`), and `WebFetch` summarizes pages with Haiku 5.5 before the tested model reads them. Meanwhile, `gemini-4-neon` (`agy-search`) used Antigravity's `search_web(*)` tool via `agy -p` (`agy 1.5.25` exposed no page reader — snippets only). Running **`gemini-helium:high`** both ways shows the exact impact of page browsing: **6/6 (100%)** with `google:browse` (Track B) vs. **2/6 (33.3%, mean 0.52)** with search snippets only (Track A).
-- **Extractor disclosure:** PR #1/#2 used `claude-opus-5-6:medium` as the blind extractor for Claude + Neon runs; the `gemini-helium:high` Track A run used `claude-opus-5-5:medium` with the exact same `extraction_spec()` prompt and `to_candidate()` quote verification.
+- **Web-access limits:** Fandom and Bahamut pages returned HTTP `402`/`403` to Claude Code's `WebFetch` (only 1 run reached `tos-info.app`), and `WebFetch` summarizes pages with Haiku 5.5 before the tested model reads them. Meanwhile, `gemini-4-neon` (`agy-search`, `agy 1.5.25`) and `gemini-helium` ran with **search snippets only** (no page reader).
+- **Extractor disclosure:** Claude and Neon runs used `claude-opus-5-6:medium` as the blind extractor; `gemini-helium:high` used `claude-opus-5-5:medium` with the exact same `extraction_spec()` prompt and `to_candidate()` quote verification.
 - **Sample size (`n=1`):** Small differences (e.g., `gemini-4-neon:high` scoring below `medium`, or single-task gaps) reflect single-run variance.
 - **Unindexed cards:** The deterministic verifier currently indexes 10 core cards in `data/cards.json`; plans relying on other cards (e.g., *Kotori*) are logged under `unindexed_cards`.
 
@@ -153,29 +132,25 @@ Full per-run diagnostics are in:
 
 ```text
 assets/
-  leaderboard_chart.svg          # Horizontal Pass@1 bar chart (Track A + Track B)
+  leaderboard_chart.svg      # Horizontal Pass@1 bar chart (all 20 models)
 data/
-  cards.json                     # Verified zh-TW & EN wiki skills for key cards
-  stages.json                    # Verified wave tables (incl. 11-wave / 16-bar Calamitous)
-  eval_tasks.json                # Blind eval tasks + expected facts & hard-fail conditions
+  cards.json                 # Verified zh-TW & EN wiki skills for key cards
+  stages.json                # Verified wave tables (incl. 11-wave / 16-bar Calamitous)
+  eval_tasks.json            # Blind eval tasks + expected facts & hard-fail conditions
 verifier/
-  mechanics.py                   # Deterministic mechanic-interaction verifier & 5x6 board sim
-  grader.py                      # Hybrid grader + grounded LLM-as-judge dossier generator
+  mechanics.py               # Deterministic mechanic-interaction verifier & 5x6 board sim
+  grader.py                  # Hybrid grader + grounded LLM-as-judge dossier generator
 results/
-  antigravity_live_run.json
-  antigravity_scoreboard.md
-  claude_models_run.json         # Track A: Raw answers, tool calls, extraction, structured output
+  claude_models_run.json     # Raw answers, tool calls, extraction, structured output
   claude_scoreboard.md
-  gemini_helium_track_a_run.json # Track A: Search-only Helium high raw + blind extraction
-  gemini_helium_track_a_scoreboard.md
-  gemini_neon_run.json           # Track A: Same format as claude_models_run.json
+  gemini_helium_run.json     # Search-only Helium high raw + blind extraction
+  gemini_helium_scoreboard.md
+  gemini_neon_run.json       # Search-only Neon (medium/high/xhigh) raw + blind extraction
   gemini_neon_scoreboard.md
-  swarm_models_run.json          # Track B: Native swarm structured results
-  swarm_scoreboard.md
-run_demo.py                      # Replays 10 historical fail/pass scenarios (10/10)
-run_eval.py                      # Blind eval runner (grade / agy-cli / agy-search / sdk / claude-cli / extract / export-prompts)
-claude_runner.py                 # Claude Code backend + quote-grounded free-text extraction
-agy_runner.py                    # Search-only Antigravity CLI backend
+run_demo.py                  # Replays 10 historical fail/pass scenarios (10/10)
+run_eval.py                  # Blind eval runner (grade / agy-cli / agy-search / sdk / claude-cli / extract / export-prompts)
+claude_runner.py             # Claude Code backend + quote-grounded free-text extraction
+agy_runner.py                # Search-only Antigravity CLI backend
 ```
 
 ## Quickstart
@@ -184,9 +159,9 @@ agy_runner.py                    # Search-only Antigravity CLI backend
 # Verify deterministic grader & 5x6 board simulator (10/10 regression scenarios)
 python3 run_demo.py
 
-# Re-grade saved Track A results
+# Re-grade saved results
 python3 run_eval.py --mode grade --input results/gemini_neon_run.json
-python3 run_eval.py --mode grade --input results/gemini_helium_track_a_run.json
+python3 run_eval.py --mode grade --input results/gemini_helium_run.json
 python3 run_eval.py --mode grade --input results/claude_models_run.json
 ```
 

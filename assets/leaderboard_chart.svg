@@ -1,133 +1,107 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="920" height="810" viewBox="0 0 920 810" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="642" viewBox="0 0 920 642" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
 <defs>
   <style>
     .bg { fill: #0d1117; stroke: #30363d; stroke-width: 1; }
     .title { fill: #f0f6fc; font-size: 18px; font-weight: 700; }
     .subtitle { fill: #8b949e; font-size: 12px; }
-    .section { fill: #c9d1d9; font-size: 12px; font-weight: 600; letter-spacing: 0.4px; }
     .label { fill: #e6edf3; font-size: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
     .val { fill: #c9d1d9; font-size: 11.5px; }
     .val-dim { fill: #8b949e; font-size: 11px; }
     .grid { stroke: #21262d; stroke-width: 1; }
     .axis { fill: #8b949e; font-size: 11px; }
     .legend { fill: #c9d1d9; font-size: 11.5px; }
-    .divider { stroke: #30363d; stroke-width: 1; stroke-dasharray: 5 4; }
   </style>
 </defs>
-<rect class="bg" x="0.5" y="0.5" width="919" height="809" rx="10"/>
+<rect class="bg" x="0.5" y="0.5" width="919" height="641" rx="10"/>
 <text class="title" x="24" y="31">ToS-SearchReason-Mini — Model Pass@1 Leaderboard</text>
-<text class="subtitle" x="24" y="50">Deterministic mechanic verifier · 5×6 Lithic Barricade sim · n=1 (single-shot) · Higher is better</text>
-<rect x="555" y="19" width="12" height="12" rx="2" fill="#3b82f6"/>
-<text class="legend" x="572" y="29">Gemini (Track A, raw)</text>
-<rect x="707" y="19" width="12" height="12" rx="2" fill="#3b82f6" fill-opacity="0.32" stroke="#60a5fa" stroke-width="1" stroke-dasharray="2 1"/>
-<text class="legend" x="724" y="29">T2-adjusted †</text>
-<rect x="555" y="38" width="12" height="12" rx="2" fill="#d97706"/>
-<text class="legend" x="572" y="48">Claude (Track A)</text>
-<rect x="707" y="38" width="12" height="12" rx="2" fill="#10b981"/>
-<text class="legend" x="724" y="48">Gemini (Track B, native)</text>
-<line class="grid" x1="250.0" y1="72" x2="250.0" y2="772"/>
-<text class="axis" x="250.0" y="788" text-anchor="middle">0%</text>
-<line class="grid" x1="344.0" y1="72" x2="344.0" y2="772"/>
-<text class="axis" x="344.0" y="788" text-anchor="middle">20%</text>
-<line class="grid" x1="438.0" y1="72" x2="438.0" y2="772"/>
-<text class="axis" x="438.0" y="788" text-anchor="middle">40%</text>
-<line class="grid" x1="532.0" y1="72" x2="532.0" y2="772"/>
-<text class="axis" x="532.0" y="788" text-anchor="middle">60%</text>
-<line class="grid" x1="626.0" y1="72" x2="626.0" y2="772"/>
-<text class="axis" x="626.0" y="788" text-anchor="middle">80%</text>
-<line class="grid" x1="720.0" y1="72" x2="720.0" y2="772"/>
-<text class="axis" x="720.0" y="788" text-anchor="middle">100%</text>
-<text class="section" x="24" y="66">TRACK A — STANDARDIZED EXTRACTION (T1–T6, SEARCH-ONLY / RESTRICTED FETCH)</text>
-<text class="label" x="238" y="93.0" text-anchor="end">gemini-4-neon:xhigh</text>
-<rect x="250" y="81.0" width="470" height="16" rx="3" fill="#161b22"/>
-<rect x="250" y="81.0" width="313.3" height="16" rx="3" fill="#3b82f6" fill-opacity="0.30" stroke="#60a5fa" stroke-width="1" stroke-dasharray="3 2"/>
-<rect x="250" y="81.0" width="235.0" height="16" rx="3" fill="#3b82f6"/>
+<text class="subtitle" x="24" y="50">6 blind tasks (T1–T6) · Deterministic verifier + 5×6 barricade sim · Standardized blind extraction · n=1</text>
+<rect x="600" y="19" width="12" height="12" rx="2" fill="#3b82f6"/>
+<text class="legend" x="617" y="29">Gemini (raw)</text>
+<rect x="715" y="19" width="12" height="12" rx="2" fill="#3b82f6" fill-opacity="0.32" stroke="#60a5fa" stroke-width="1" stroke-dasharray="2 1"/>
+<text class="legend" x="732" y="29">Gemini (T2-adjusted †)</text>
+<rect x="600" y="38" width="12" height="12" rx="2" fill="#d97706"/>
+<text class="legend" x="617" y="48">Claude</text>
+<line class="grid" x1="235.0" y1="72" x2="235.0" y2="600"/>
+<text class="axis" x="235.0" y="616" text-anchor="middle">0%</text>
+<line class="grid" x1="332.0" y1="72" x2="332.0" y2="600"/>
+<text class="axis" x="332.0" y="616" text-anchor="middle">20%</text>
+<line class="grid" x1="429.0" y1="72" x2="429.0" y2="600"/>
+<text class="axis" x="429.0" y="616" text-anchor="middle">40%</text>
+<line class="grid" x1="526.0" y1="72" x2="526.0" y2="600"/>
+<text class="axis" x="526.0" y="616" text-anchor="middle">60%</text>
+<line class="grid" x1="623.0" y1="72" x2="623.0" y2="600"/>
+<text class="axis" x="623.0" y="616" text-anchor="middle">80%</text>
+<line class="grid" x1="720.0" y1="72" x2="720.0" y2="600"/>
+<text class="axis" x="720.0" y="616" text-anchor="middle">100%</text>
+<text class="label" x="223" y="93.0" text-anchor="end">gemini-4-neon:xhigh</text>
+<rect x="235" y="81.0" width="485" height="16" rx="3" fill="#161b22"/>
+<rect x="235" y="81.0" width="323.3" height="16" rx="3" fill="#3b82f6" fill-opacity="0.30" stroke="#60a5fa" stroke-width="1" stroke-dasharray="3 2"/>
+<rect x="235" y="81.0" width="242.5" height="16" rx="3" fill="#3b82f6"/>
 <text class="val" x="732" y="93.0">50.0% (3/6) <tspan class="val-dim">→ 66.7%†</tspan></text>
-<text class="label" x="238" y="119.0" text-anchor="end">gemini-helium:high</text>
-<rect x="250" y="107.0" width="470" height="16" rx="3" fill="#161b22"/>
-<rect x="250" y="107.0" width="156.7" height="16" rx="3" fill="#3b82f6"/>
+<text class="label" x="223" y="119.0" text-anchor="end">gemini-helium:high</text>
+<rect x="235" y="107.0" width="485" height="16" rx="3" fill="#161b22"/>
+<rect x="235" y="107.0" width="161.7" height="16" rx="3" fill="#3b82f6"/>
 <text class="val" x="732" y="119.0">33.3% (2/6) <tspan class="val-dim">· avg 0.52</tspan></text>
-<text class="label" x="238" y="145.0" text-anchor="end">claude-fable-5-1:high</text>
-<rect x="250" y="133.0" width="470" height="16" rx="3" fill="#161b22"/>
-<rect x="250" y="133.0" width="156.7" height="16" rx="3" fill="#d97706"/>
+<text class="label" x="223" y="145.0" text-anchor="end">claude-fable-5-1:high</text>
+<rect x="235" y="133.0" width="485" height="16" rx="3" fill="#161b22"/>
+<rect x="235" y="133.0" width="161.7" height="16" rx="3" fill="#d97706"/>
 <text class="val" x="732" y="145.0">33.3% (2/6) <tspan class="val-dim">· avg 0.50</tspan></text>
-<text class="label" x="238" y="171.0" text-anchor="end">gemini-4-neon:medium</text>
-<rect x="250" y="159.0" width="470" height="16" rx="3" fill="#161b22"/>
-<rect x="250" y="159.0" width="156.7" height="16" rx="3" fill="#3b82f6" fill-opacity="0.30" stroke="#60a5fa" stroke-width="1" stroke-dasharray="3 2"/>
-<rect x="250" y="159.0" width="78.3" height="16" rx="3" fill="#3b82f6"/>
+<text class="label" x="223" y="171.0" text-anchor="end">gemini-4-neon:medium</text>
+<rect x="235" y="159.0" width="485" height="16" rx="3" fill="#161b22"/>
+<rect x="235" y="159.0" width="161.7" height="16" rx="3" fill="#3b82f6" fill-opacity="0.30" stroke="#60a5fa" stroke-width="1" stroke-dasharray="3 2"/>
+<rect x="235" y="159.0" width="80.8" height="16" rx="3" fill="#3b82f6"/>
 <text class="val" x="732" y="171.0">16.7% (1/6) <tspan class="val-dim">→ 33.3%†</tspan></text>
-<text class="label" x="238" y="197.0" text-anchor="end">claude-opus-5-6:high</text>
-<rect x="250" y="185.0" width="470" height="16" rx="3" fill="#161b22"/>
-<rect x="250" y="185.0" width="78.3" height="16" rx="3" fill="#d97706"/>
+<text class="label" x="223" y="197.0" text-anchor="end">claude-opus-5-6:high</text>
+<rect x="235" y="185.0" width="485" height="16" rx="3" fill="#161b22"/>
+<rect x="235" y="185.0" width="80.8" height="16" rx="3" fill="#d97706"/>
 <text class="val" x="732" y="197.0">16.7% (1/6) <tspan class="val-dim">· avg 0.33</tspan></text>
-<text class="label" x="238" y="223.0" text-anchor="end">claude-opus-4-5:high</text>
-<rect x="250" y="211.0" width="470" height="16" rx="3" fill="#161b22"/>
-<rect x="250" y="211.0" width="78.3" height="16" rx="3" fill="#d97706"/>
+<text class="label" x="223" y="223.0" text-anchor="end">claude-opus-4-5:high</text>
+<rect x="235" y="211.0" width="485" height="16" rx="3" fill="#161b22"/>
+<rect x="235" y="211.0" width="80.8" height="16" rx="3" fill="#d97706"/>
 <text class="val" x="732" y="223.0">16.7% (1/6) <tspan class="val-dim">· avg 0.33</tspan></text>
-<text class="label" x="238" y="249.0" text-anchor="end">claude-opus-4-6:high</text>
-<rect x="250" y="237.0" width="470" height="16" rx="3" fill="#161b22"/>
-<rect x="250" y="237.0" width="78.3" height="16" rx="3" fill="#d97706"/>
+<text class="label" x="223" y="249.0" text-anchor="end">claude-opus-4-6:high</text>
+<rect x="235" y="237.0" width="485" height="16" rx="3" fill="#161b22"/>
+<rect x="235" y="237.0" width="80.8" height="16" rx="3" fill="#d97706"/>
 <text class="val" x="732" y="249.0">16.7% (1/6) <tspan class="val-dim">· avg 0.25</tspan></text>
-<text class="label" x="238" y="275.0" text-anchor="end">gemini-4-neon:high</text>
-<rect x="250" y="263.0" width="470" height="16" rx="3" fill="#161b22"/>
-<rect x="250" y="263.0" width="78.3" height="16" rx="3" fill="#3b82f6" fill-opacity="0.30" stroke="#60a5fa" stroke-width="1" stroke-dasharray="3 2"/>
+<text class="label" x="223" y="275.0" text-anchor="end">gemini-4-neon:high</text>
+<rect x="235" y="263.0" width="485" height="16" rx="3" fill="#161b22"/>
+<rect x="235" y="263.0" width="80.8" height="16" rx="3" fill="#3b82f6" fill-opacity="0.30" stroke="#60a5fa" stroke-width="1" stroke-dasharray="3 2"/>
 <text class="val" x="732" y="275.0">0.0% (0/6) <tspan class="val-dim">→ 16.7%†</tspan></text>
-<text class="label" x="238" y="301.0" text-anchor="end">claude-opus-4-8:high</text>
-<rect x="250" y="289.0" width="470" height="16" rx="3" fill="#161b22"/>
+<text class="label" x="223" y="301.0" text-anchor="end">claude-opus-4-8:high</text>
+<rect x="235" y="289.0" width="485" height="16" rx="3" fill="#161b22"/>
 <text class="val" x="732" y="301.0">0.0% (0/6) <tspan class="val-dim">· avg 0.17</tspan></text>
-<text class="label" x="238" y="327.0" text-anchor="end">claude-sonnet-5-5:high</text>
-<rect x="250" y="315.0" width="470" height="16" rx="3" fill="#161b22"/>
+<text class="label" x="223" y="327.0" text-anchor="end">claude-sonnet-5-5:high</text>
+<rect x="235" y="315.0" width="485" height="16" rx="3" fill="#161b22"/>
 <text class="val" x="732" y="327.0">0.0% (0/6) <tspan class="val-dim">· avg 0.17</tspan></text>
-<text class="label" x="238" y="353.0" text-anchor="end">claude-opus-4-7:high</text>
-<rect x="250" y="341.0" width="470" height="16" rx="3" fill="#161b22"/>
+<text class="label" x="223" y="353.0" text-anchor="end">claude-opus-4-7:high</text>
+<rect x="235" y="341.0" width="485" height="16" rx="3" fill="#161b22"/>
 <text class="val" x="732" y="353.0">0.0% (0/6) <tspan class="val-dim">· avg 0.17</tspan></text>
-<text class="label" x="238" y="379.0" text-anchor="end">claude-sonnet-4-6:high</text>
-<rect x="250" y="367.0" width="470" height="16" rx="3" fill="#161b22"/>
+<text class="label" x="223" y="379.0" text-anchor="end">claude-sonnet-4-6:high</text>
+<rect x="235" y="367.0" width="485" height="16" rx="3" fill="#161b22"/>
 <text class="val" x="732" y="379.0">0.0% (0/6) <tspan class="val-dim">· avg 0.17</tspan></text>
-<text class="label" x="238" y="405.0" text-anchor="end">claude-sonnet-5-6:high</text>
-<rect x="250" y="393.0" width="470" height="16" rx="3" fill="#161b22"/>
+<text class="label" x="223" y="405.0" text-anchor="end">claude-sonnet-5-6:high</text>
+<rect x="235" y="393.0" width="485" height="16" rx="3" fill="#161b22"/>
 <text class="val" x="732" y="405.0">0.0% (0/6) <tspan class="val-dim">· avg 0.17</tspan></text>
-<text class="label" x="238" y="431.0" text-anchor="end">claude-haiku-5-5:high</text>
-<rect x="250" y="419.0" width="470" height="16" rx="3" fill="#161b22"/>
+<text class="label" x="223" y="431.0" text-anchor="end">claude-haiku-5-5:high</text>
+<rect x="235" y="419.0" width="485" height="16" rx="3" fill="#161b22"/>
 <text class="val" x="732" y="431.0">0.0% (0/6) <tspan class="val-dim">· avg 0.08</tspan></text>
-<text class="label" x="238" y="457.0" text-anchor="end">claude-sonnet-5:high</text>
-<rect x="250" y="445.0" width="470" height="16" rx="3" fill="#161b22"/>
+<text class="label" x="223" y="457.0" text-anchor="end">claude-sonnet-5:high</text>
+<rect x="235" y="445.0" width="485" height="16" rx="3" fill="#161b22"/>
 <text class="val" x="732" y="457.0">0.0% (0/6) <tspan class="val-dim">· avg 0.08</tspan></text>
-<text class="label" x="238" y="483.0" text-anchor="end">claude-fable-5-2:high</text>
-<rect x="250" y="471.0" width="470" height="16" rx="3" fill="#161b22"/>
+<text class="label" x="223" y="483.0" text-anchor="end">claude-fable-5-2:high</text>
+<rect x="235" y="471.0" width="485" height="16" rx="3" fill="#161b22"/>
 <text class="val" x="732" y="483.0">0.0% (0/6) <tspan class="val-dim">· avg 0.08</tspan></text>
-<text class="label" x="238" y="509.0" text-anchor="end">claude-opus-5-5:high</text>
-<rect x="250" y="497.0" width="470" height="16" rx="3" fill="#161b22"/>
+<text class="label" x="223" y="509.0" text-anchor="end">claude-opus-5-5:high</text>
+<rect x="235" y="497.0" width="485" height="16" rx="3" fill="#161b22"/>
 <text class="val" x="732" y="509.0">0.0% (0/6) <tspan class="val-dim">· avg 0.08</tspan></text>
-<text class="label" x="238" y="535.0" text-anchor="end">claude-fable-5:high</text>
-<rect x="250" y="523.0" width="470" height="16" rx="3" fill="#161b22"/>
+<text class="label" x="223" y="535.0" text-anchor="end">claude-fable-5:high</text>
+<rect x="235" y="523.0" width="485" height="16" rx="3" fill="#161b22"/>
 <text class="val" x="732" y="535.0">0.0% (0/6) <tspan class="val-dim">· avg 0.08</tspan></text>
-<text class="label" x="238" y="561.0" text-anchor="end">claude-opus-5:high</text>
-<rect x="250" y="549.0" width="470" height="16" rx="3" fill="#161b22"/>
+<text class="label" x="223" y="561.0" text-anchor="end">claude-opus-5:high</text>
+<rect x="235" y="549.0" width="485" height="16" rx="3" fill="#161b22"/>
 <text class="val" x="732" y="561.0">0.0% (0/6) <tspan class="val-dim">· avg 0.08</tspan></text>
-<text class="label" x="238" y="587.0" text-anchor="end">claude-haiku-4-5:default</text>
-<rect x="250" y="575.0" width="470" height="16" rx="3" fill="#161b22"/>
+<text class="label" x="223" y="587.0" text-anchor="end">claude-haiku-4-5:default</text>
+<rect x="235" y="575.0" width="485" height="16" rx="3" fill="#161b22"/>
 <text class="val" x="732" y="587.0">0.0% (0/6) <tspan class="val-dim">· avg 0.00</tspan></text>
-<line class="divider" x1="24" y1="608" x2="896" y2="608"/>
-<text class="section" x="24" y="628">TRACK B — NATIVE / SWARM HARNESS (NON-STANDARDIZED, SEARCH + BROWSE)</text>
-<text class="label" x="238" y="655.0" text-anchor="end">gemini-helium-high</text>
-<rect x="250" y="643.0" width="470" height="16" rx="3" fill="#161b22"/>
-<rect x="250" y="643.0" width="470.0" height="16" rx="3" fill="#10b981"/>
-<text class="val" x="732" y="655.0">100.0% (6/6) <tspan class="val-dim">· T1–T6</tspan></text>
-<text class="label" x="238" y="681.0" text-anchor="end">antigravity_flash</text>
-<rect x="250" y="669.0" width="470" height="16" rx="3" fill="#161b22"/>
-<rect x="250" y="669.0" width="235.0" height="16" rx="3" fill="#10b981"/>
-<text class="val" x="732" y="681.0">50.0% (2/4) <tspan class="val-dim">· T1–T4</tspan></text>
-<text class="label" x="238" y="707.0" text-anchor="end">antigravity_pro</text>
-<rect x="250" y="695.0" width="470" height="16" rx="3" fill="#161b22"/>
-<rect x="250" y="695.0" width="235.0" height="16" rx="3" fill="#10b981"/>
-<text class="val" x="732" y="707.0">50.0% (2/4) <tspan class="val-dim">· T1–T4</tspan></text>
-<text class="label" x="238" y="733.0" text-anchor="end">gemini-helium-medium</text>
-<rect x="250" y="721.0" width="470" height="16" rx="3" fill="#161b22"/>
-<rect x="250" y="721.0" width="235.0" height="16" rx="3" fill="#10b981"/>
-<text class="val" x="732" y="733.0">50.0% (2/4) <tspan class="val-dim">· T1–T4</tspan></text>
-<text class="label" x="238" y="759.0" text-anchor="end">antigravity_flash_lite</text>
-<rect x="250" y="747.0" width="470" height="16" rx="3" fill="#161b22"/>
-<text class="val" x="732" y="759.0">0.0% (0/4) <tspan class="val-dim">· T1–T4</tspan></text>
-<text class="subtitle" x="24" y="800">† Neon T2 adjusted removes false extraction bypass flags on Kurumi 12th Bullet (Yod Bet). Track B had full page browsing and no raw prose logs.</text>
+<text class="subtitle" x="24" y="632">† Neon T2-adjusted removes false extractor bypass flags on Kurumi 12th Bullet (Yod Bet) 100% HP drain; raw grades remain untouched in JSON.</text>
 </svg>
