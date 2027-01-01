@@ -27,7 +27,10 @@ Execution modes:
   5. --mode extract --input <raw.json>
        Transcribes raw free-text answers into the structured schema --mode grade reads,
        using one fixed model (--extractor) for every answer.
-  6. --mode export-prompts
+  6. --mode agy-search
+       Like agy-cli, but shell, file and MCP access are denied, runs go in parallel and
+       can be resumed, and searches are recorded. See agy_runner.py.
+  7. --mode export-prompts
        Prints the exact hint-free blind evaluation prompts for each task.
 """
 
@@ -47,6 +50,7 @@ from typing import Any
 BASE_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(BASE_DIR))
 
+from agy_runner import run_via_agy_search
 from claude_runner import extract_structured, run_via_claude_cli
 from verifier.grader import TaskGrade, grade_candidate, load_benchmark
 
@@ -359,7 +363,7 @@ async def run_via_antigravity_sdk(matrix: list[str], output_path: Path) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="ToS-SearchReason-Mini Eval Runner & Grader")
-    parser.add_argument("--mode", choices=["grade", "agy-cli", "sdk", "claude-cli", "extract", "export-prompts"], required=True)
+    parser.add_argument("--mode", choices=["grade", "agy-cli", "agy-search", "sdk", "claude-cli", "extract", "export-prompts"], required=True)
     parser.add_argument("--input", type=Path, help="Path to raw/structured results JSON (for --mode grade / extract)")
     parser.add_argument("--report", type=Path, help="Optional Markdown report output path")
     parser.add_argument(
@@ -370,7 +374,7 @@ def main() -> None:
     )
     parser.add_argument("--output", type=Path, default=BASE_DIR / "results" / "matrix_run.json")
     parser.add_argument("--timeout", type=int, default=300, help="Per-task timeout in seconds for the CLI modes")
-    parser.add_argument("--jobs", type=int, default=4, help="Parallel runs for --mode claude-cli / extract")
+    parser.add_argument("--jobs", type=int, default=4, help="Parallel runs for --mode agy-search / claude-cli / extract")
     parser.add_argument("--extractor", default="claude-opus-5-6:medium", help="model:effort used by --mode extract")
     args = parser.parse_args()
 
@@ -388,6 +392,8 @@ def main() -> None:
         grade_results_file(args.input, args.report)
     elif args.mode == "agy-cli":
         run_via_agy_cli(matrix, args.output, timeout_sec=args.timeout)
+    elif args.mode == "agy-search":
+        run_via_agy_search([parse_matrix_entry(m) for m in matrix], build_blind_prompt, args.output, args.timeout, args.jobs)
     elif args.mode == "claude-cli":
         run_via_claude_cli([parse_matrix_entry(m) for m in matrix], build_blind_prompt, args.output, args.timeout, args.jobs)
     elif args.mode == "extract":

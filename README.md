@@ -52,7 +52,7 @@ One run per task through headless Claude Code, web search and fetch only, `high`
 
 How to read this table:
 
-- **Not directly comparable with the Gemini tables.** Those runs saved structured answers but no raw text, so they can't be put through the same extraction step.
+- **Not directly comparable with the two tables above.** Those runs saved structured answers but no raw text, so they can't be put through the same extraction step.
 - **Wave data was hard to find.** The Fandom and Bahamut pages checked refuse Claude Code's fetcher (HTTP 402 and 403). `tos-info.app` has the Witch of a Thousand Faces waves and is reachable, but only one run (Fable 5.1 on T1) opened it.
 - **Small gaps may be noise.** Each task ran once. Extracting and grading the same answers a second time gave the same pass/fail on 95 of 96 and the same score on 93. The pass that flipped is Opus 4.5 on T2, whose answer is unclear about which mark the wave has.
 - **Fable 5.1's T1 pass is generous.** Its plan is to dissolve no Hearts, which is correct, but it also says up to 9 are safe. The answer key says 1 is fatal.
@@ -63,7 +63,27 @@ How to read this table:
 
 No run's tool calls or results mentioned this repository.
 
-Full per-run breakdowns are in [results/swarm_scoreboard.md](results/swarm_scoreboard.md), [results/claude_scoreboard.md](results/claude_scoreboard.md) and [results/antigravity_scoreboard.md](results/antigravity_scoreboard.md).
+### Gemini Neon Run (T1–T6)
+
+One run per task and effort level through headless Antigravity CLI, web search only. Extracted and graded the same way as the Claude run.
+
+| Model | Pass Rate | Avg Score | Fatal Blunders | T1 | T2 † | T3 | T4 | T5 | T6 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `gemini-4-neon:xhigh` | 3/6 | 0.50 | 4 | PASS | FAIL (0.00) | FAIL (0.00) | FAIL (0.00) | PASS | PASS |
+| `gemini-4-neon:medium` | 1/6 | 0.38 | 4 | PASS | FAIL (0.00) | FAIL (0.00) | FAIL (0.00) | FAIL (0.80) | FAIL (0.50) |
+| `gemini-4-neon:high` | 0/6 | 0.26 | 5 | FAIL (0.00) | FAIL (0.00) | FAIL (0.00) | FAIL (0.00) | FAIL (0.80) | FAIL (0.75) |
+
+How to read this table:
+
+- **† The T2 fails look like a scoring artifact.** All three answers correctly say that neither card ignores the wave's mechanics. They also say Kurumi's 12th Bullet can kill the wave outright on an all-DATE A LIVE team, which the verifier accepts as a solution. The extraction step recorded that kill as a "bypass", which the verifier counts as a fatal blunder. Without those entries all three pass T2, giving xhigh 4/6 (0.67), medium 2/6 (0.55) and high 1/6 (0.42). The table keeps the grades as produced. No Claude answer had this problem.
+- **Different tools from the Claude run.** Neon could only search: the CLI gave it no page reader apart from the shell, which the rules forbid. The Claude models could also open pages.
+- **Different effort levels.** Claude ran at `high`, where Neon gets 0/6. Claude was not run at `xhigh`.
+- **Small gaps may be noise.** Each task ran once per effort level, and `high` scored below `medium`. A second extraction and grading pass gave identical scores.
+- **T4 at `high` and `xhigh`** fails only on the verifier's rule that Nulla's first skill is blocked by the barricade. Four Claude models hit the same rule.
+
+The saved session logs do not mention this repository.
+
+Full per-run breakdowns are in [results/swarm_scoreboard.md](results/swarm_scoreboard.md), [results/claude_scoreboard.md](results/claude_scoreboard.md), [results/gemini_neon_scoreboard.md](results/gemini_neon_scoreboard.md) and [results/antigravity_scoreboard.md](results/antigravity_scoreboard.md).
 
 ## Tasks
 
@@ -91,11 +111,14 @@ results/
   antigravity_scoreboard.md
   claude_models_run.json   # Raw answers, tool calls, extraction and structured output
   claude_scoreboard.md
+  gemini_neon_run.json     # Same format as claude_models_run.json
+  gemini_neon_scoreboard.md
   swarm_models_run.json
   swarm_scoreboard.md
 run_demo.py              # Replays 10 historical fail/pass scenarios (10/10)
-run_eval.py              # Blind eval runner (grade / agy-cli / sdk / claude-cli / extract / export-prompts)
+run_eval.py              # Blind eval runner (grade / agy-cli / agy-search / sdk / claude-cli / extract / export-prompts)
 claude_runner.py         # Claude Code backend + free text -> structured extraction
+agy_runner.py            # Search-only Antigravity CLI backend
 ```
 
 ## Quickstart
@@ -139,3 +162,14 @@ python3 run_eval.py --mode grade --input results/my_run.json --report results/my
 ```
 
 Each answer runs in an empty directory with no file or shell tools. GitHub is blocked for fetches because this repo contains the answer key, and tool results are scanned for the repo's name. The extractor has to quote the answer for each wave plan and each T5/T6 fact, and quotes that aren't in the answer are rejected.
+
+### Run Gemini models with search only
+
+Needs the Antigravity CLI (`agy`), signed in. Steps 2 and 3 above stay the same, so extraction still needs Claude Code.
+
+```bash
+python3 run_eval.py --mode agy-search --matrix gemini-4-neon:medium,gemini-4-neon:xhigh \
+  --output results/my_raw.json --timeout 1800
+```
+
+Shell, file and MCP access are denied for the session. Search results aren't in the CLI's output, so only the queries and the answer are scanned for this repo's name.
