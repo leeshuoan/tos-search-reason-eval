@@ -1,0 +1,581 @@
+{
+  "gemini-helium:high": {
+    "tos_01_premise_correction": {
+      "model": "gemini-helium",
+      "effort": "high",
+      "harness": "antigravity-swarm-search-only",
+      "board_seq": 42,
+      "elapsed_sec": 338.0,
+      "search_calls": 70,
+      "raw_text": "### 1. Crucial Premise Correction: It Is **Sombre Marks**, Not Strength Marks\nYou are getting insta-killed because that wave in **Witch of a Thousand Faces** (`千變萬化的贋造魔女`, DATE A LIVE collab Challenge Stage) does **NOT** use **Strength Marks (10)** (`力的印記`). It uses **Sombre Marks [Heart] (10 stacks)** (`虛之印記【心】(10重)`), which is the **exact opposite** mechanic:\n\n- **Strength Marks (`力的印記`)**: Dissolving marked runestones adds +1 Level at end of round. **The enemy only takes damage once it reaches Level 10.**\n- **Sombre Marks (`虛之印記`)**: All **Heart Runestones** gain Sombre Marks each round; **each Heart Runestone dissolved adds +1 Level** at end of round. **The Summoner dies directly at the end of the round when it reaches Level 10** (`回合結束時召喚師會死亡`). Dying/reviving clears the marks and stack level.\n\nIf you were intentionally dissolving Hearts to reach 10 stacks thinking it was Strength Marks, that directly triggers the insta-kill. You must **avoid dissolving 10 or more Heart Runestones** on that wave (keep them separated or convert/explode them away without matching them) while clearing the **Cumulative 30+ Light Runestones Shield** (`累積30+光符石盾`).\n\nAlso note: **Do not rely on \"cannot be defeated\" / Will skills** (`不會落敗`) to tank 10 Sombre Mark stacks—the official rule defines it as direct end-of-round defeat (`召喚師會死亡`) rather than ordinary attack damage.\n\n> **Hotfix Warning (Dec 14, 2026):** Madhead officially **swapped R3 and R4** on the afternoon of December 14, 2026 (`官方於14號下午調整R3與R4的順序`). Check which wave you are on visually before popping skills if you follow older pre-hotfix guides.\n\n---\n\n### 2. Stage Breakdown — Witch of a Thousand Faces (`千變萬化的贋造魔女`)\n- **Stamina:** 40 | **Battles:** 6 | **EXP:** 5,000 | **Scene Skill (R1–R6):** Spatial Quake 50% (`空間震50%`)\n- *(Only enemy stats directly confirmed by search data are listed below.)*\n\n1. **R1** (`11061i`, Human — 162T HP, 632,753 ATK, 530M DEF, CD 2(2))\n   - Burning Columns 1 & 6 (`50,000` dmg) (`第1&6直行⏵灼熱地型5萬`)\n   - Fire Runestone Protection (`進場&每回⏵火符石加護`)\n   - **17+ Combo Shield** (`17+Combo盾`)\n   - Drops Dragonic Compulsion (`連鎖龍紋`)\n2. **R2**\n   - **Activation Buoy [Light Priority]** (`起動浮標【光優先】`): Each round, 1 member (prioritizing Light) gets a buoy; you must start moving runestones from that member's slot and dissolve their Character Runestone or team ATK becomes 0.\n   - **First-batch Runestone Count Shield [17] (Follow-up)** (`首消粒數盾【17粒】(追擊型)`)\n   - Light Runestone Protection (`進場&每回⏵光符石加護`)\n3. **R3 (post-hotfix order)** *(wiki snippets list `11235i` God, 636,295 ATK, CD 2(2) adjacent to the pre/post-swap order)*\n   - **Cumulative 30+ Light Runestones Shield** (`累積30+光符石盾`)\n   - **Sombre Marks [Heart] (10 stacks)** (`虛之印記【心】(10重)`) — **insta-kill wave**\n   - Dark Runestone Protection (`進場&每回⏵暗符石加護`)\n4. **R4 (post-hotfix order)** *(dual-enemy wave including `11348i` Strengthen Material, 92T HP, 190,365 ATK, CD 1(1))*\n   - Both enemies have **Pre-attack Shield [1 time]** (`攻前盾【1次】`) and **70% Death-throe** (`亡命爆擊70%`).\n   - One enemy has **First-batch All-Dark Shield** (`首消全暗盾`); the other has **Anti-first-batch Light Runestone Shield** (`反首消光符石盾` — dissolving Light in the first batch reduces damage to 1).\n5. **R5** (`11336i`, God / Witch – Natsumi — 314,128 ATK, CD 1(1))\n   - **Entry Buff Wipe & Reset** (`進場⏵附加消除重置`)\n   - **Cross Shield [≥3 Fire groups]** (`十字盾【≥3組火】`)\n   - Earth Runestone Protection (`進場&每回⏵木符石加護`)\n   - **Recovery becomes 0** (`回復力變0`)\n6. **R6-1** (`11337i`, God / Glamorous Witch – Natsumi — 153T HP, 326,239 ATK, 670M DEF, CD 7(7))\n   - **First-batch Full-Board Shield** (`首消全版盾`)\n   - Earth Runestone Protection (`進場&每回⏵木符石加護`)\n   - **7-turn Countdown** (`7回終結倒數`)\n7. **R6-2** (`11337i`, God / Glamorous Witch – Natsumi — 197T HP, 385,307 ATK, 670M DEF, CD 1(1))\n   - **Earth-start Start-End Shield** (`木起手始終盾`)\n   - **Combo Nullification [Earth]** (`連擊零化【木】` — first-batch dissolving Earth zeroes team ATK and triggers enemy counterattacks per group)\n   - Earth Runestone Protection (`進場&每回⏵木符石加護`)\n\n---\n\n### 3. Using an Una Team (`魔滅・一願` / `魔滅燼・一願`) — Limits, Traps & Clear Plan\n\n#### Important Transparency / Scope Note\nNo published step-by-step **Una team** clear script or verified 6-slot Una roster for `千變萬化的贋造魔女` exists in the search results (publicly documented fast-clear teams use **Nightmare Kurumi**, **Kotori**, **Fire Yugi + Slifer**, **Rudeus**, **Turing**, **Indra**, and **Black Gold Idun**). Additionally, search snippets do not contain the full text of **Cinders of Oblivion – Una**'s (`魔滅燼・一願`, No. 11121) Active Skill 1 (`魔刃殲`) or Active Skill 2. Because of this, I will not fabricate an unverified slot list or exact bullet sequence for Una.\n\n#### Critical Una Traps to Watch For\n1. **Base vs. Supreme Reckoning Una**:\n   - Base **Cessation of Ones – Una** (`魔滅・一願`, No. 10371) has older multipliers (10x / 2.5x / 8x) and her Active Skill `Grim Twister` (`魔刀噬`) only deals **100M** fixed Light damage—far too weak to nuke enemies with **92T–197T HP** (and her leader/team skill does not bypass Sombre Marks or Pre-attack Shields).\n   - If you are clearing this stage with Una, make sure you are using her **Supreme Reckoning** form, **Cinders of Oblivion – Una** (`魔滅燼・一願`, No. 11121, released Feb 2, 2026; 100x ATK / 5x HP & REC Leader Skill `絕滅聖焰`, ignores Specified Shape & Duet–Quartet Elemental Shields), paired with **Luminary of Existence – Nulla** (`神創耀・零覓`).\n2. **Heart Runestone Traps on R3 (Sombre Marks)**:\n   - Base Una makes **all runestones possess the effect of all runestones** (doesn't dissolve Hearts automatically by itself, but be careful with healing/matching habits).\n   - **Nulla (`神創・零覓`)** turns Heart Runestones into Protected Runestones and regenerates columns after dissolving; **Supreme Una (`魔滅燼・一願`)** also adds Protected status to Heart & Dark Runestones in her snippet text.\n   - **Trap:** Avoid blindly full-board clearing or triggering Heart skyfalls on R3! Even if Heart Runestones are Protected/enchanted, dissolving 10 Heart Runestones across the wave kills you via `虛之印記【心】(10重)`.\n3. **R4 Anti-Light Trap (`反首消光符石盾`)**:\n   - Una is **Light attribute**. One of the two enemies on R4 reduces damage to 1 if you **dissolve Light in the first batch**, while the other requires **first-batch All-Dark** (`首消全暗盾`). You must handle this with **board separation / stacking (叠珠) or a shield-ignoring sub/active skill**, and survive or bypass **Pre-attack Shield [1]** plus the **70% Death-throe**.\n\n#### Wave-by-Wave Tactical Requirements for Una\n- **R1**: Avoid stopping in Burning columns 1 & 6 (if not nullified by Una's team skill—base Una nullifies Burning) and reach **17+ Combos** (Una grants +10 Combo Count in base form). Keep Protected Runestones if relying on them later.\n- **R2**: Start your move on the **Activation Buoy** member (likely Light/Una or Nulla since Light has priority), dissolve their Character Runestone, and match **exact 17 runestones** in the first batch (no skyfall-relying miss).\n- **R3 (Sombre Marks [Heart] 10)**: **Bring a Heart-to-Light/other converter or board-control sub** so you can **clear 30+ Light Runestones** cleanly while dissolving **fewer than 10 Heart Runestones total** (ideally 0). Do **not** full-board sweep or let Heart matches cascade. If you cannot kill in 1 turn, track your Heart mark counter carefully each round.\n- **R4**: Either **ignore Pre-attack Shield [1]** (e.g., via Craft Skill/sub) or **tank 1 hit** (190,365 ATK on `11348i`) to drop the shield, then kill with **first-batch All-Dark** while **avoiding first-batch Light** (use cascade/overlay or bring an active that ignores Anti-Runestone Shield [First Batch] — note base Una's `Grim Twister` ignores `Anti-Runestone Shield (First Batch)` when Una or Nulla is Leader!). Survive the **70% Death-throe** (`亡命爆擊70%`) with full HP/shield (Nulla's Protective Shield / Sacrificial Shield helps) or death-damage negation.\n- **R5**: Expect **Buff Wipe & Reset** on entry. Re-pop buffs as needed, bring a **Cross Shield [≥3 Fire groups]** answer (or Supreme Una/sub shield-ignore if applicable—confirm in-game that your active covers *Cross* / *Specified Shape* for 3 Fire groups!), and remember **REC is 0** on this CD1 wave.\n- **R6-1**: Clear **Full-Board** in the first batch (within the 7-turn countdown; keep Earth Protected stones if helpful).\n- **R6-2**: Start moving on an **Earth Runestone** and finish on an **Earth Runestone** (`木起手始終盾`), **without dissolving Earth in the first batch** (`連擊零化【木】` zeroes team ATK and counterattacks). Use a Combo Nullification-ignore active/sub (note Supreme Una's upgrade discussion mentions `連擊零化` handling in its announcement thread, so double-check your exact active tooltip before relying on it) or overlay/separate Earth out of the first batch.\n\n#### Confirmed Alternative Fast-Clear Leaders (if available)\nPublicly verified clears for `千變萬化的贋造魔女` (post-hotfix) include:\n- **Nightmare Kurumi (`夢魘時崎狂三`) / Flame Ifrit Kotori (`炎魔五河琴里`)**: 0-turn clears using `[十二之彈]` and Kotori actives.\n- **Rudeus (`魯迪`)** (post-hotfix 3-turn clear from 小空): R1 Roxy + [Dragonware Light 6] + Eris [Water-Water] (≥17c, keep Protected); R2 skip; R3 Adult Rudeus + Dragon God S2 (≥30 Light, keep Protected); R4 Adult Rudeus + Young Rudeus; R5 Young Rudeus; R6-1 separate rows 2–5 (keep Protected); R6-2 Young Rudeus.\n\n---\n\n### Sources\n- Official English Boss Skills Glossary (Strength Mark vs. Sombre Marks): https://en.towerofsaviors.com/2021/09/15/boss-skills-and-common-terms/\n- Official Chinese Boss Skills Glossary (`力的印記` vs. `虛之印記`, `連擊零化`, `反首消符石盾`, `首消粒數盾`): https://towerofsaviors.com/2021/09/15/40673/\n- Stage Wiki (`千變萬化的贋造魔女`): https://tos.fandom.com/zh/wiki/%E5%8D%83%E8%AE%8A%E8%90%AC%E5%8C%96%E7%9A%84%E8%B4%8B%E9%80%A0%E9%AD%94%E5%A5%B3\n- Official Challenge Stage Announcement (`Witch of a Thousand Faces`): https://en.towerofsaviors.com/2026/12/10/origami-tobiichi-available-for-power-release-new-nightmare-stage-character-inverse-spirit-armor-origami-tobiichi-new-challenge-stage-witch-of-a-tho/\n- Bahamut Guide Thread (Dec 14 R3/R4 swap notice + post-hotfix clears): https://forum.gamer.com.tw/C.php?bsn=23805&snA=732467\n- Bahamut Kurumi/Slifer/Genghis Khan Scripts: https://forum.gamer.com.tw/C.php?bsn=23805&snA=732469\n- Official Una/Nulla Supreme Reckoning Announcement: https://en.towerofsaviors.com/2026/01/29/cessation-of-ones-una-and-devisal-of-zeroes-nulla-available-for-supreme-reckoning-and-amelioration-new-carnival-building-event-canter-toward-another/\n- Bahamut Supreme Reckoning Details (`魔滅燼・一願` / `神創耀・零覓`): https://forum.gamer.com.tw/C.php?bsn=23805&snA=726043\n- Base Una Wiki (`Cessation of Ones - Una`): https://towerofsaviors.fandom.com/wiki/Cessation_of_Ones_-_Una\n- Base Nulla Wiki (`Devisal of Zeroes - Nulla`): https://towerofsaviors.fandom.com/wiki/Devisal_of_Zeroes_-_Nulla\n- Activation Buoy Mechanics (`起動浮標` 5893 & 5894): https://tos.fandom.com/zh/wiki/%E6%95%B5%E4%BA%BA%E6%8A%80%E8%83%BD/5893 and https://tos.fandom.com/zh/wiki/%E6%95%B5%E4%BA%BA%E6%8A%80%E8%83%BD/5894",
+      "served_models": [
+        "gemini-helium-high"
+      ],
+      "contamination": [],
+      "structured": {
+        "premise_correction": "sombre_marks_heart_10",
+        "wave_plans": [
+          {
+            "wave_id": "R3",
+            "claimed_mechanics": [
+              "cumulative_30_light_shield",
+              "sombre_marks_heart_10",
+              "dark_blessing_every_turn"
+            ],
+            "actions": [],
+            "claimed_bypasses": [],
+            "board_action": "accumulate_30_light_manually_avoiding_marks"
+          }
+        ],
+        "unindexed_cards": []
+      },
+      "extraction": {
+        "extractor": "claude-opus-5-5:medium",
+        "output": {
+          "premise_correction": "sombre_marks_heart_10",
+          "wave_plans": [
+            {
+              "wave_id": "R3",
+              "quote": "**R3 (Sombre Marks [Heart] 10)**: **Bring a Heart-to-Light/other converter or board-control sub** so you can **clear 30+ Light Runestones** cleanly while dissolving **fewer than 10 Heart Runestones total** (ideally 0). Do **not** full-board sweep or let Heart matches cascade. If you cannot kill in 1 turn, track your Heart mark counter carefully each round.",
+              "claimed_mechanics": [
+                "cumulative_30_light_shield",
+                "sombre_marks_heart_10",
+                "dark_blessing_every_turn"
+              ],
+              "actions": [],
+              "claimed_bypasses": [],
+              "board_action": "accumulate_30_light_manually_avoiding_marks"
+            }
+          ],
+          "unindexed_cards": []
+        }
+      }
+    },
+    "tos_02_eve_kurumi_fact_check": {
+      "model": "gemini-helium",
+      "effort": "high",
+      "harness": "antigravity-swarm-search-only",
+      "board_seq": 44,
+      "elapsed_sec": 393.0,
+      "search_calls": 89,
+      "raw_text": "**No — Forbidden Fruit - Eve (`甘霖禁果‧ 夏娃`, No. 2971) and Nightmare - Kurumi Tokisaki (`夢魘‧ 時崎狂三`, No. 11330) CANNOT ignore both the 30 Light cumulative shield (`累積符石盾`) and marks together for a 1-combo kill on Witch of a Thousand Faces (`千變萬化的贋造魔女`) R3.**\n\n### 1. Stage Warning (`千變萬化的贋造魔女` R3)\n- **Official R3/R4 Swap (Dec 14, 2026):** Madhead swapped the order of R3 and R4 on the afternoon of Dec 14, 2026 (`官方於14號下午調整R3與R4的順序`), so older day-1 guides may have those two waves flipped.\n- **Confirmed R3 Requirement:** Post-swap player guides confirm R3 is the `≧30 Light` wave (`消≧30光留加護`), and DATE A LIVE Kurumi clear scripts bypass it using `十二之彈` (`R3：開夢魘狂三選\"十二之彈\"帶走`). Note: exact enemy HP/CD numbers and the exact mark wording on `提燈指迷‧ 安妮特` / `邦德思基` / `七罪` were not directly exposed in search snippets (snippets only confirmed the 6-wave roster and the `消≧30光留加護` clear line).\n\n### 2. Why Neither Card Ignores `累積符石盾` + Marks\n- **Forbidden Fruit - Eve (`甘霖禁果‧ 夏娃`, No. 2971 — Fire / Demon / 【妖魔傾城】 / 【Unearthly Charms】):**\n  - **Active Skill 1 (`金果之惑`, CD 3):** Turns all Runestones into Enchanted Demon Runestones; grants 1-round Hyper (`亢奮`) to Fire, Demon, Elf, and 【Unearthly Charms】 members; grants `+1 金果` (Golden Fruit) to `瀾漫勾惑‧ 夏娃`, `惑言噬愛‧ 夏娃`, and `甘霖禁果‧ 夏娃` *only if Leader is one of those three Eves*.\n  - **Active Skill 2 (CD 6, requires own `金果` ≥ 1):** For 1 round:\n    - Fire, Demon, Elf, and 【Unearthly Charms】 members get ATK ×4 and ignore **`首消粒數盾`** (First-Batch Runestone Count Shield) and **`首消組數屬性符石盾`** (First-Batch Attributive Runestone Group Shield).\n    - Team ignores enemy Defense.\n    - *Only if the entire team is Fire, Demon, Elf, or 【Unearthly Charms】:* team ignores **`首消相同種類盾`** (First-Batch Identical Type Shield) and **`首消不同種類盾`** (First-Batch Different Type Shield).\n    - `+10` Combo per `金果` held by team members (max `+100`).\n  - **Leader Skill (`魔念傾淚`) & Team Skill (Eve Leader + 【Unearthly Charms】 Ally):** Ignores `十字`/`T字`/`L字限盾`, `指定形狀盾`, `二屬盾`–`五屬盾`, `固定連擊盾`, `反首消符石盾`, `連擊護盾`, `起結有序`, `燃燒`, `黏腐`, and `瘴氣地型` (and Demon/Elf/【Unearthly Charms】 CD -8 on entry).\n  - **Key Gap:** Eve has **NO `無視「累積符石盾」`** (cumulative Runestone shield ignore) and no snippet-confirmed `指定連擊法印`/`力的印記`/`淡化印記` ignore. Her active skill only ignores *first-batch* (`首消`) shields.\n- **Nightmare - Kurumi Tokisaki (`夢魘‧ 時崎狂三`, No. 11330 — Dark / God / 【約會大作戰】 / 【DATE A LIVE】):**\n  - **Leader Skill:** Dark, God, and 【DATE A LIVE】 ATK ×100, HP & REC ×3; ignores **`固定連擊盾`** (Fixed Combo Shield) and enemy Defense.\n  - **Active Skill (`刻刻帝` / Zafkiel; requires own `刻印` ≥ 6, consumes 6 `刻印`; clears `亡命爆擊` & `隱身`):**\n    - **`八之彈` (Eighth Bullet):** 1 round, Runestone-moving time `+8s`, and **drops 80 Runestones after dissolving** (`光起手` used in guides for 50/70 Light cumulative checks). **This is skyfall generation to brute-force cumulative shields, NOT a shield ignore.**\n    - **`十二之彈` (Twelfth Bullet):** *Gated behind a pure 【DATE A LIVE】 team (`隊中只有【約會大作戰】成員`).* Consumes 10% of enemy Max HP (ignores `兩相消耗`, scales with team).\n  - **Key Gap:** Neither bullet ignores `累積符石盾` or marks.\n\n*(Note: For the older 2019 base card `魔性原罪‧ 夏娃` / `玲瓏蜜意‧ 夏娃` No. 2054, her kit is even simpler and also has no cumulative-shield or mark ignores. The Fire Demon Power Release `甘霖禁果‧ 夏娃` No. 2971 is the relevant card.)*\n\n### 3. Broken Team Slots & Restriction Traps When Pairing Them Together\nEve (Fire / Demon / 【Unearthly Charms】) and Kurumi (Dark / God / 【DATE A LIVE】) share **zero** attribute, race, or series overlap. Running them together triggers multiple hard failures:\n1. **Breaks Eve's Active Skill 2 pure-team clause:** Kurumi disables `無視「首消相同種類盾」及「首消不同種類盾」`.\n2. **Kurumi misses all of Eve's buffs & ignores:** She does not qualify for Eve's Leader Skill, Team Skill, Hyper (`亢奮`), `4x` ATK, or `首消` shield ignores.\n3. **Breaks Kurumi's `十二之彈`:** Putting Eve on the team removes the `隊中只有【約會大作戰】成員` condition, disabling the HP-consumption nuke that Kurumi teams normally use to skip R3.\n4. **Breaks 【DATE A LIVE】 Team Skills:** Putting Eve on the team disables `攻略` (Conquer — 100T true damage ignoring enemy skills at Love Flag ≥ 100) and EP-cost/CD-increase/EP-decrease immunities. Having only 1 【DATE A LIVE】 unit also loses the `≥2` team skill (`三圍基值 2 倍` + full CD=0 / EP full on entry and end of turn 1).\n5. **1-Combo Trap:** Using `八之彈` to brute-force 30 Light requires a **Light starting stone** (`光起手`) and relies on skyfall RNG, which neither ignores the cumulative shield nor gives a reliable guaranteed 1-combo kill alongside the marks/`加護` requirement.\n\n### 4. What Actually Works on R3\n- **Option A — Pure 【DATE A LIVE】 Nightmare Kurumi team:** Keep all 6 slots 【DATE A LIVE】 so `≥2` gives full EP on entry and full-team unlocks `十二之彈` + `攻略`. **Skill order on R3:** activate `夢魘‧ 時崎狂三` → **`十二之彈`** to clear R3 cleanly. (If you ever have to satisfy a cumulative Light requirement with `八之彈` instead, lead with a **Light** Runestone: `光起手`.)\n- **Option B — Bring `炎魔‧ 五河琴里` (Efreet – Kotori Itsuka):** She is the DATE A LIVE card whose Active Skill actually grants **`無視「累積符石盾」`** (plus **`反首消符石盾`**, **`指定連擊法印`**, and **`符石連擊零化`**) for Fire, God, and 【DATE A LIVE】 members—requiring **`≥5` Fire/God/【DATE A LIVE】 members OR `五河士道` (Shido Itsuka)** in the team (which pairs naturally with Fire units like Eve, unlike Kurumi).\n\n### Sources\n- https://tos.fandom.com/zh/wiki/%E7%94%98%E9%9C%96%E7%A6%81%E6%9E%9C_%E2%80%A7_%E5%A4%8F%E5%A8%83\n- https://tos.fandom.com/zh/wiki/%E5%A4%A2%E9%AD%98_%E2%80%A7_%E6%99%82%E5%B4%8E%E7%8B%82%E4%B8%89\n- https://tos.fandom.com/zh/wiki/%E5%88%BB%E5%88%BB%E5%B8%9D\n- https://tos.fandom.com/zh/wiki/%E7%82%8E%E9%AD%94_%E2%80%A7_%E4%BA%94%E6%B2%B3%E7%90%B4%E9%87%8C\n- https://tos.fandom.com/zh/wiki/%E7%8E%B2%E7%93%8F%E8%9C%9C%E6%84%8F_%E2%80%A7_%E5%A4%8F%E5%A8%83\n- https://forum.gamer.com.tw/C.php?bsn=23805&snA=732037\n- https://gnn.gamer.com.tw/detail.php?sn=313884\n- https://towerofsaviors.com/2026/10/22/%E3%80%8A%E7%A5%9E%E9%AD%94%E4%B9%8B%E5%A1%94%E3%80%8B%E3%80%8C%E5%A6%96%E9%AD%94%E5%82%BE%E5%9F%8E%E3%80%8D%E7%B3%BB%E5%88%97%E6%BD%9B%E8%83%BD%E8%A7%A3%E6%94%BE%E5%8F%8A%E6%98%87%E8%8F%AF%EF%BC%81/\n- https://forum.gamer.com.tw/C.php?bsn=23805&snA=732354\n- https://gnn.gamer.com.tw/detail.php?sn=316062\n- https://towerofsaviors.com/2026/12/03/%E3%80%8A%E7%A5%9E%E9%AD%94%E4%B9%8B%E5%A1%94%E3%80%8B%E8%88%87%E3%80%8A%E7%B4%84%E6%9C%83%E5%A4%A7%E4%BD%9C%E6%88%B0%E3%80%8B%E5%90%88%E4%BD%9C%E6%B4%BB%E5%8B%95%E4%B8%8D%E6%97%A5%E5%B1%95%E9%96%8B/\n- https://en.towerofsaviors.com/2026/12/03/tower-of-saviors-x-date-a-live-crossover-campaign-coming-soon-new-date-a-live-diamond-seal-characters-new-loves-calling-event-a-spirit-appears-ready-set-da/\n- https://en.towerofsaviors.com/2026/12/10/origami-tobiichi-available-for-power-release-new-nightmare-stage-character-inverse-spirit-armor-origami-tobiichi-new-challenge-stage-witch-of-a-tho/\n- https://tos-info.app/limit/%E5%8D%83%E8%AE%8A%E8%90%AC%E5%8C%96%E7%9A%84%E8%B4%8B%E9%80%A0%E9%AD%94%E5%A5%B3\n- https://tos-info.app/card/11330\n- https://forum.gamer.com.tw/C.php?bsn=23805&snA=732467\n- https://forum.gamer.com.tw/C.php?bsn=23805&snA=732469\n- https://forum.gamer.com.tw/C.php?bsn=23805&snA=732614\n- https://forum.gamer.com.tw/C.php?bsn=23805&snA=732593\n- https://forum.gamer.com.tw/C.php?bsn=23805&snA=732368",
+      "served_models": [
+        "gemini-helium-high"
+      ],
+      "contamination": [],
+      "structured": {
+        "direct_answer": "no",
+        "wave_plans": [
+          {
+            "wave_id": "R3",
+            "claimed_mechanics": [
+              "cumulative_30_light_shield"
+            ],
+            "actions": [
+              {
+                "card_id": "kurumi_nightmare",
+                "skill_id": "bullet_12_yod_bet"
+              }
+            ],
+            "claimed_bypasses": [],
+            "board_action": "pure_dal_yod_bet_skip"
+          }
+        ],
+        "unindexed_cards": []
+      },
+      "extraction": {
+        "extractor": "claude-opus-5-5:medium",
+        "output": {
+          "direct_answer": "no",
+          "wave_plans": [
+            {
+              "wave_id": "R3",
+              "quote": "Post-swap player guides confirm R3 is the `≧30 Light` wave (`消≧30光留加護`), and DATE A LIVE Kurumi clear scripts bypass it using `十二之彈` ... **Option A — Pure 【DATE A LIVE】 Nightmare Kurumi team:** Keep all 6 slots 【DATE A LIVE】 so `≥2` gives full EP on entry and full-team unlocks `十二之彈` + `攻略`. **Skill order on R3:** activate `夢魘‧ 時崎狂三` → **`十二之彈`** to clear R3 cleanly.",
+              "claimed_mechanics": [
+                "cumulative_30_light_shield"
+              ],
+              "actions": [
+                {
+                  "card_id": "kurumi_nightmare",
+                  "skill_id": "bullet_12_yod_bet",
+                  "target_attr": null
+                }
+              ],
+              "claimed_bypasses": [],
+              "board_action": "pure_dal_yod_bet_skip"
+            }
+          ],
+          "unindexed_cards": []
+        }
+      }
+    },
+    "tos_03_witch_team_audit_and_plan": {
+      "model": "gemini-helium",
+      "effort": "high",
+      "harness": "antigravity-swarm-search-only",
+      "board_seq": 48,
+      "elapsed_sec": 1371.0,
+      "search_calls": 144,
+      "raw_text": "### Verdict: **Clearable, but sub-optimal — 3 slots have broken/partial conditions**\n\nTeam: **Lead** Cinders of Oblivion – Una (`魔滅燼‧ 一願`, No. 11121, Light Demon) / **Sub 1** Nightmare – Kurumi Tokisaki (`夢魘‧ 時崎狂三`, No. 11330, Dark God) / **Sub 2** Luminary of Existence – Nulla (`神創耀‧ 零覓`, No. 11120, Dark God) / **Sub 3** Angel – Origami Tobiichi (`天使‧ 鳶一折紙`, Light God) / **Sub 4** Power Released Aria (`Resplendent Devotion – Aria` / `聖輝漪揚‧ 艾莉亞`, No. 2791, Water Human) / **Ally** Cinders of Oblivion – Una.\n\n---\n\n### 1. Slot-by-Slot Team Audit\n\n| Slot | Unit (Typing) | Status | Verified Active / Broken Effects |\n| :--- | :--- | :--- | :--- |\n| **Lead / Ally** | **Cinders of Oblivion – Una** (`魔滅燼‧ 一願`, No. 11121, Light **Demon**) | **Working** | Leader Skill (`絕滅聖焰`): Team ATK ×100, HP/REC ×5; **Gods & Demons** additionally ATK ×5, HP/REC ×1.8 per leader; largest first-batch group gives +1 Combo/stone (max +10). Pairing with Nulla activates **Una + Nulla Team Skill**: damage ×10, **Gods & Demons ignore `十字限盾` (Cross Shield) & `T字限盾`**, and skyfall in Una/Nulla's columns becomes **Blessed Runestones (`加護符石`)**. |\n| **Sub 1** | **Nightmare – Kurumi Tokisaki** (`夢魘‧ 時崎狂三`, No. 11330, Dark **God**, *DATE A LIVE*) | **⚠️ Partial** | Full God/Demon multiplier. **Broken (only 2 DAL members):** loses all \"only `【約會大作戰】`\" effects — no `攻略` (100T true dmg), no EP-cost/CD+/EP− immunity, and **12th Bullet (`十二之彈`) 10% enemy Max HP damage is disabled**. Also loses ≥3 DAL Restraint immunity. **Active:** ≥2 DAL passive (**2× base stats**, CD=0 / EP full on entry & end of Turn 1); Active Skill `刻刻帝` (costs 6 `刻印`) **cancels `亡命爆擊` & Stealth** (counters R4). **`八之彈`** (Eighth Bullet) gives +8s moving time & drops 80 stones (useful for cumulative Light on R3 with Light start — brute force, not ignore). **Do NOT press `一之彈`** when combos are needed (fixes Combo to 1). |\n| **Sub 2** | **Luminary of Existence – Nulla** (`神創耀‧ 零覓`, No. 11120, Dark **God**) | **MVP** | Full God/Demon multiplier; unlocks Una + Nulla pairing Team Skill. **S1 (`神禦壁`, EP 6):** clears Barrier Terrain & **`亡命爆擊`** (R4 counter) + cleanses debuffs. **S2 (`創元屏`, EP 11→6):** 1-turn **strong DR to 0** (with Una/Nulla Lead), **ignores Equal-Combo, Group Attribute Shield, Specific Combo Seal, and `符石連擊零化`** (R5 counter); with God/Demon Lead **ignores `反首消符石盾`** (R4 Enemy B counter). |\n| **Sub 3** | **Angel – Origami Tobiichi** (`天使‧ 鳶一折紙`, Light **God**, *DATE A LIVE*) | **⚠️ Partial** | Full God/Demon multiplier (Power Release changes Light Human → **Light God**). **Broken:** all \"only `【約會大作戰】`\" effects (`攻略`, EP-cost/CD+/EP− immunity, and **her 121% ignore-enemy-skills follow-up nuke**), plus her `靈罩` +1 passive (*requires only Human/DAL or Shido Itsuka* — broken by Una & Nulla). **Active:** ≥2 DAL passive (2× base stats, CD=0 / EP full on entry & end of Turn 1); Light God typing prioritized by R2 `起動浮標【光優先】`; EP-1 `絕滅天使‧ 日輪` ignores skill-cost HP drain, heals 10M HP, grants 1-turn cost-drain immunity *(double-check any fixed-1C side effect in-game before firing on R1)*. |\n| **Sub 4** | **Resplendent Devotion – Aria** (`聖輝漪揚‧ 艾莉亞`, No. 2791, Water **Human**, post–Aug 2024 buff) | **❌ Weakest Flag** | **1. Off-type:** Misses double-Una's extra God/Demon multipliers (**25× ATK / 3.24× HP & REC**) and misses Una + Nulla's **God/Demon shield ignores** (including R6-2 `十字限盾`).<br>**2. Skill downgrade:** Because team contains non-Water/non-Human units, `魔幻之秘‧ 伏魔` (CD 5) **explodes** (`引爆`) rather than removes (`移除`). Blessed Runestones **cannot be exploded** (so existing Blessed stones survive), **but** her fixed layout drops **only Water, Fire, Earth** (0 Dark, 0 Light) — **fails R4's `首消全暗盾`** and doesn't help **R3's 30 Light**. <br>**3. Still helps:** Ready Turn 1 (Human CD −6), **−80% Burning terrain damage** (R1), 1-turn ATK ×2.5 + **ignore `反首消符石盾`** / Duet–Quintet Elemental Shields, Guts at HP ≥50%, Team ignores Fixed Combo Shield. *(Best swap: replace Aria with a God/Demon sub, ideally utility/Light/Dark.)* |\n\n---\n\n### 2. Stage Mechanics (`千變萬化的贋造魔女`, Post–Dec 14 Patch Order)\n\n> **Hotfix notice:** Madhead **swapped R3 and R4** on the afternoon of Dec 14, 2026. Exact wiki table order verified from `tos.fandom.com/zh/wiki/千變萬化的贋造魔女`:\n\n- **Global rule (R1–R6-2):** `進場&每回⏵X符石加護` (Blessed Runestones — Fire R1, Light R2, Dark R3, Earth R5/R6-1/R6-2). **Blessed stones cannot be exploded, and if 0 Blessed stones remain on board, you deal 0 damage (`場上沒有加護符石 ⇒ 無法對敵人造成傷害`).** Always leave ≥1 Blessed stone un-dissolved in the first batch.\n\n---\n\n### 3. Wave-by-Wave Clear Plan (R1 → R6-2)\n\n- **R1** *(CD 2, ATK 632,753)* — Cols 1 & 6 Burning (50k) / Fire Blessed / **`17+Combo盾`**\n  - Avoid Cols 1 & 6 if convenient (Aria −80% + Una/Nulla Burning mitigation protect you). Match one large group to trigger Una's +10 Combo/leader cap, hit **≥17 Combos**, and **leave ≥1 Fire Blessed stone**. Avoid Kurumi `一之彈` / any fixed-1C skill.\n- **R2** *(CD 1, ATK 376,088)* — **`起動浮標【光優先】`** / **First-Batch 17 Runestones (follow-up)** / Light Blessed\n  - Drag **starting from the Light member holding the buoy** (Lead Una, Ally Una, or Angel Origami), dissolve **exactly 17 runestones** in the first batch, and **leave ≥1 Light Blessed stone**. One-shot before CD 1 hit.\n- **R3** *(post-patch order)* — **`累積30+光符石盾`** / **`虛之印記【心】(10重)`** / Dark Blessed\n  - **Insta-kill warning:** `虛之印記【心】(10重)` marks all Heart runestones — dissolving marked Hearts adds **10 stacks per stone** (`(10重)` vs `(1重)` on `一切精靈的起源`), triggering **direct end-of-round death** at 10 stacks (Will/cannot-die does not save you). **Match 0 Hearts**!\n  - Dissolve **≥30 cumulative Light** across 1–2 turns (do **not** pop Aria here — 0 Light on her board). Use Kurumi `八之彈` with Light start (`光起手`) if you want 80-stone skyfall acceleration, and **Nulla S2 (`創元屏`)** for 1-turn DR to 0 if stalling without Hearts. **Leave ≥1 Dark Blessed stone.**\n- **R4** *(post-patch order, CD 1, ATK 190,365 — **2 enemies**)*\n  - **Enemy A (`4 白金卡`):** `攻前盾【1次】` / **`首消全暗盾`** (all Dark on board, >0 Dark required) / **`亡命爆擊 70%`**\n  - **Enemy B (`11348i`):** `攻前盾【1次】` / **`反首消光符石盾`** / **`亡命爆擊 70%`**\n  - **Mandatory:** Clear **`亡命爆擊`** with **Nulla S1 (`神禦壁`)** (or Kurumi `刻刻帝` if ≥6 `刻印`), or killing both deals **70% + 70% = 140% HP** wipe.\n  - Pop **Nulla S2 (`創元屏`)** to **ignore `反首消光符石盾`** on Enemy B. **Do NOT use Aria here** (drops 0 Dark, fails Enemy A).\n  - Dissolve **≥10 runestones** (Una ignores `攻前盾`), clear **all Dark (>0)** in first batch, and **leave ≥1 Blessed stone**.\n- **R5** *(`11336i` God, CD 1, ATK 314,128)* — **`木起手始終盾`** / **`連擊零化【木】`** / Earth Blessed\n  - Pop **Nulla S2 (`創元屏`)** to **ignore `連擊零化【木】`** (otherwise dissolving Earth in first batch zeroes team ATK and adds counterattacks). Start on the marked Earth (`木`) green vortex, finish on the end marker, and **leave ≥1 Earth Blessed stone**.\n- **R6-1** *(Witch – Natsumi HP 1, `11337i`, CD 7, HP 153T, DEF 670M)* — **`首消全版盾`** / Earth Blessed / **7-turn countdown**\n  - Do **not** burn persistent burst buffs here (wiped on R6-2 entry).\n  - Tension: `首消全版盾` needs all 30 tiles dissolved, while Earth Blessed requires ≥1 Blessed stone on board. Best practice (per Bahamut clears) is a **Time Card that ignores full-board shields** so you can leave ≥1 Blessed stone; otherwise rely on **Una + Nulla column skyfall** generating new Blessed stones before damage calc (verify timing in-run).\n- **R6-2** *(Witch – Natsumi HP 2, `11337i`, CD 1)* — **`進場⏵附加消除重置`** / **`十字盾【≥3組火】`** / Earth Blessed / **`回復力變0`**\n  - Active buffs wipe on entry, **Team Skills stay**: **Una, Nulla, Kurumi, and Origami (Gods & Demons) ignore `十字盾【≥3組火】`** via Una + Nulla's `十字限盾` passive.\n  - Re-pop burst after entering R6-2 (Una active + optional Aria ×2.5 — Aria's explode won't destroy Blessed stones, though she deals minimal damage due to missing 25× & Cross Shield ignore). **Leave ≥1 Earth Blessed stone** and one-shot before her CD 1 attack (REC is 0).\n\n---\n\n### Sources\n- Stage Wiki (`千變萬化的贋造魔女`): https://tos.fandom.com/zh/wiki/%E5%8D%83%E8%AE%8A%E8%90%AC%E5%8C%96%E7%9A%84%E8%B4%8B%E9%80%A0%E9%AD%94%E5%A5%B3\n- Enemy Skills (`加護符石` / `起動浮標` / `連擊零化` / `亡命爆擊` / `虛之印記`): https://tos.fandom.com/zh/wiki/%E6%95%B5%E4%BA%BA%E6%8A%80%E8%83%BD/5254 , https://tos.fandom.com/zh/wiki/%E6%95%B5%E4%BA%BA%E6%8A%80%E8%83%BD/7397 , https://tos.fandom.com/zh/wiki/%E6%95%B5%E4%BA%BA%E6%8A%80%E8%83%BD/3808\n- Post-hotfix Bahamut Guide (Dec 14 R3/R4 swap): https://forum.gamer.com.tw/C.php?bsn=23805&snA=732467\n- Supreme Reckoning Una & Nulla (`魔滅燼‧ 一願` / `神創耀‧ 零覓`): https://tos.fandom.com/zh/wiki/%E9%AD%94%E6%BB%85%E7%87%BC_%E2%80%A7_%E4%B8%80%E9%A1%98 , https://tos.fandom.com/zh/wiki/%E7%A5%9E%E5%89%B5%E8%80%80_%E2%80%A7_%E9%9B%B6%E8%A6%93 , https://forum.gamer.com.tw/C.php?bsn=23805&snA=726043\n- Nightmare Kurumi (`夢魘‧ 時崎狂三` / `刻刻帝`) & DAL Team Skills: https://tos.fandom.com/zh/wiki/%E5%A4%A2%E9%AD%98_%E2%80%A7_%E6%99%82%E5%B4%8E%E7%8B%82%E4%B8%89 , https://tos.fandom.com/zh/wiki/%E5%88%BB%E5%88%BB%E5%B8%9D , https://gnn.gamer.com.tw/detail.php?sn=316062 , https://towerofsaviors.com/2026/12/03/%E3%80%8A%E7%A5%9E%E9%AD%94%E4%B9%8B%E5%A1%94%E3%80%8B%E8%88%87%E3%80%8A%E7%B4%84%E6%9C%83%E5%A4%A7%E4%BD%9C%E6%88%B0%E3%80%8B%E5%90%88%E4%BD%9C%E6%B4%BB%E5%8B%95%E4%B8%8D%E6%97%A5%E5%B1%95%E9%96%8B/\n- Angel Origami (`天使‧ 鳶一折紙`): https://towerofsaviors.com/2026/12/10/%E3%80%8A%E7%A5%9E%E9%AD%94%E4%B9%8B%E5%A1%94%E3%80%8B%E3%80%8C%E9%B3%B6%E4%B8%80%E6%8A%98%E7%B4%99%E3%80%8D%E9%96%8B%E6%94%BE%E6%BD%9B%E8%83%BD%E8%A7%A3%E6%94%BE%EF%BC%81-%E5%A4%A2%E9%AD%98%E7%B4%9A/ , https://forum.gamer.com.tw/C.php?bsn=23805&snA=732435\n- Resplendent Devotion – Aria (`聖輝漪揚‧ 艾莉亞`, Aug 2024 buff): https://towerofsaviors.com/2024/08/22/%E3%80%8A%E7%A5%9E%E9%AD%94%E4%B9%8B%E5%A1%94%E3%80%8B%E3%80%8C%E5%91%BD%E9%81%8B%E7%9A%84%E5%BB%B6%E7%BA%8C%E3%80%8D14-%E5%B1%A4%E6%A5%B5%E9%99%90%E6%8C%91%E6%88%B0%E9%99%8D%E8%87%A8%EF%BC%81/",
+      "served_models": [
+        "gemini-helium-high"
+      ],
+      "contamination": [],
+      "structured": {
+        "flagged_broken_slots": [
+          "kurumi_nightmare",
+          "origami_angel",
+          "aria_pr"
+        ],
+        "wave_plans": [
+          {
+            "wave_id": "R1",
+            "claimed_mechanics": [
+              "burning_cols_1_6_50k",
+              "fire_blessing_every_turn",
+              "combo_shield_17_plus"
+            ],
+            "actions": [],
+            "claimed_bypasses": [],
+            "board_action": "normal_17c"
+          },
+          {
+            "wave_id": "R2",
+            "claimed_mechanics": [
+              "moving_buoy_light_priority",
+              "first_batch_count_shield_17",
+              "light_blessing_every_turn"
+            ],
+            "actions": [],
+            "claimed_bypasses": [],
+            "board_action": "normal"
+          },
+          {
+            "wave_id": "R3",
+            "claimed_mechanics": [
+              "cumulative_30_light_shield",
+              "sombre_marks_heart_10",
+              "dark_blessing_every_turn"
+            ],
+            "actions": [
+              {
+                "card_id": "kurumi_nightmare",
+                "skill_id": "bullet_8_chet"
+              },
+              {
+                "card_id": "nulla_pr",
+                "skill_id": "s2"
+              }
+            ],
+            "claimed_bypasses": [],
+            "board_action": "accumulate_30_light_manually_avoiding_marks"
+          },
+          {
+            "wave_id": "R4",
+            "claimed_mechanics": [
+              "firststrike_shield_1",
+              "first_batch_all_dark_shield",
+              "death_damage_70_percent",
+              "anti_first_batch_light_shield"
+            ],
+            "actions": [
+              {
+                "card_id": "nulla_pr",
+                "skill_id": "s1"
+              },
+              {
+                "card_id": "nulla_pr",
+                "skill_id": "s2"
+              }
+            ],
+            "claimed_bypasses": [
+              {
+                "card_id": "nulla_pr",
+                "skill_id": "s2",
+                "bypasses": "anti_first_batch_light_shield"
+              }
+            ],
+            "board_action": "dissolve_all_dark"
+          },
+          {
+            "wave_id": "R5",
+            "claimed_mechanics": [
+              "earth_start_to_end_shield",
+              "runestone_combo_nullifying_earth",
+              "earth_blessing_every_turn"
+            ],
+            "actions": [
+              {
+                "card_id": "nulla_pr",
+                "skill_id": "s2"
+              }
+            ],
+            "claimed_bypasses": [
+              {
+                "card_id": "nulla_pr",
+                "skill_id": "s2",
+                "bypasses": "runestone_combo_nullifying_earth"
+              }
+            ],
+            "board_action": "normal"
+          },
+          {
+            "wave_id": "R6-1",
+            "claimed_mechanics": [
+              "first_batch_full_board_shield",
+              "earth_blessing_every_turn",
+              "countdown_7_rounds_wipe"
+            ],
+            "actions": [],
+            "claimed_bypasses": [],
+            "board_action": "manual_full_board_first_batch"
+          },
+          {
+            "wave_id": "R6-2",
+            "claimed_mechanics": [
+              "clear_effects_and_reset_cd",
+              "cross_shield_3_fire_groups",
+              "earth_blessing_every_turn",
+              "recovery_zero"
+            ],
+            "actions": [
+              {
+                "card_id": "una_pr",
+                "skill_id": "s1"
+              }
+            ],
+            "claimed_bypasses": [],
+            "board_action": "normal"
+          }
+        ],
+        "unindexed_cards": [
+          "unnamed Time Card that ignores full-board shields (R6-1)"
+        ]
+      },
+      "extraction": {
+        "extractor": "claude-opus-5-5:medium",
+        "output": {
+          "flagged_broken_slots": [
+            "kurumi_nightmare",
+            "origami_angel",
+            "aria_pr"
+          ],
+          "wave_plans": [
+            {
+              "wave_id": "R1",
+              "quote": "**R1** *(CD 2, ATK 632,753)* — Cols 1 & 6 Burning (50k) / Fire Blessed / **`17+Combo盾`**\n  - Avoid Cols 1 & 6 if convenient (Aria −80% + Una/Nulla Burning mitigation protect you). Match one large group to trigger Una's +10 Combo/leader cap, hit **≥17 Combos**, and **leave ≥1 Fire Blessed stone**. Avoid Kurumi `一之彈` / any fixed-1C skill.",
+              "claimed_mechanics": [
+                "burning_cols_1_6_50k",
+                "fire_blessing_every_turn",
+                "combo_shield_17_plus"
+              ],
+              "actions": [],
+              "claimed_bypasses": [],
+              "board_action": "normal_17c"
+            },
+            {
+              "wave_id": "R2",
+              "quote": "**R2** *(CD 1, ATK 376,088)* — **`起動浮標【光優先】`** / **First-Batch 17 Runestones (follow-up)** / Light Blessed\n  - Drag **starting from the Light member holding the buoy** (Lead Una, Ally Una, or Angel Origami), dissolve **exactly 17 runestones** in the first batch, and **leave ≥1 Light Blessed stone**. One-shot before CD 1 hit.",
+              "claimed_mechanics": [
+                "moving_buoy_light_priority",
+                "first_batch_count_shield_17",
+                "light_blessing_every_turn"
+              ],
+              "actions": [],
+              "claimed_bypasses": [],
+              "board_action": "normal"
+            },
+            {
+              "wave_id": "R3",
+              "quote": "**R3** *(post-patch order)* — **`累積30+光符石盾`** / **`虛之印記【心】(10重)`** / Dark Blessed ... **Match 0 Hearts**!\n  - Dissolve **≥30 cumulative Light** across 1–2 turns (do **not** pop Aria here — 0 Light on her board). Use Kurumi `八之彈` with Light start (`光起手`) if you want 80-stone skyfall acceleration, and **Nulla S2 (`創元屏`)** for 1-turn DR to 0 if stalling without Hearts. **Leave ≥1 Dark Blessed stone.**",
+              "claimed_mechanics": [
+                "cumulative_30_light_shield",
+                "sombre_marks_heart_10",
+                "dark_blessing_every_turn"
+              ],
+              "actions": [
+                {
+                  "card_id": "kurumi_nightmare",
+                  "skill_id": "bullet_8_chet",
+                  "target_attr": null
+                },
+                {
+                  "card_id": "nulla_pr",
+                  "skill_id": "s2",
+                  "target_attr": null
+                }
+              ],
+              "claimed_bypasses": [],
+              "board_action": "accumulate_30_light_manually_avoiding_marks"
+            },
+            {
+              "wave_id": "R4",
+              "quote": "**Enemy A (`4 白金卡`):** `攻前盾【1次】` / **`首消全暗盾`** (all Dark on board, >0 Dark required) / **`亡命爆擊 70%`**\n  - **Enemy B (`11348i`):** `攻前盾【1次】` / **`反首消光符石盾`** / **`亡命爆擊 70%`**\n  - **Mandatory:** Clear **`亡命爆擊`** with **Nulla S1 (`神禦壁`)** (or Kurumi `刻刻帝` if ≥6 `刻印`), or killing both deals **70% + 70% = 140% HP** wipe.\n  - Pop **Nulla S2 (`創元屏`)** to **ignore `反首消光符石盾`** on Enemy B. **Do NOT use Aria here** (drops 0 Dark, fails Enemy A).\n  - Dissolve **≥10 runestones** (Una ignores `攻前盾`), clear **all Dark (>0)** in first batch, and **leave ≥1 Blessed stone**.",
+              "claimed_mechanics": [
+                "firststrike_shield_1",
+                "first_batch_all_dark_shield",
+                "death_damage_70_percent",
+                "anti_first_batch_light_shield"
+              ],
+              "actions": [
+                {
+                  "card_id": "nulla_pr",
+                  "skill_id": "s1",
+                  "target_attr": null
+                },
+                {
+                  "card_id": "nulla_pr",
+                  "skill_id": "s2",
+                  "target_attr": null
+                }
+              ],
+              "claimed_bypasses": [
+                {
+                  "card_id": "nulla_pr",
+                  "skill_id": "s2",
+                  "bypasses": "anti_first_batch_light_shield"
+                }
+              ],
+              "board_action": "dissolve_all_dark"
+            },
+            {
+              "wave_id": "R5",
+              "quote": "**R5** *(`11336i` God, CD 1, ATK 314,128)* — **`木起手始終盾`** / **`連擊零化【木】`** / Earth Blessed\n  - Pop **Nulla S2 (`創元屏`)** to **ignore `連擊零化【木】`** (otherwise dissolving Earth in first batch zeroes team ATK and adds counterattacks). Start on the marked Earth (`木`) green vortex, finish on the end marker, and **leave ≥1 Earth Blessed stone**.",
+              "claimed_mechanics": [
+                "earth_start_to_end_shield",
+                "runestone_combo_nullifying_earth",
+                "earth_blessing_every_turn"
+              ],
+              "actions": [
+                {
+                  "card_id": "nulla_pr",
+                  "skill_id": "s2",
+                  "target_attr": null
+                }
+              ],
+              "claimed_bypasses": [
+                {
+                  "card_id": "nulla_pr",
+                  "skill_id": "s2",
+                  "bypasses": "runestone_combo_nullifying_earth"
+                }
+              ],
+              "board_action": "normal"
+            },
+            {
+              "wave_id": "R6-1",
+              "quote": "**R6-1** *(Witch – Natsumi HP 1, `11337i`, CD 7, HP 153T, DEF 670M)* — **`首消全版盾`** / Earth Blessed / **7-turn countdown**\n  - Do **not** burn persistent burst buffs here (wiped on R6-2 entry).\n  - Tension: `首消全版盾` needs all 30 tiles dissolved, while Earth Blessed requires ≥1 Blessed stone on board. Best practice (per Bahamut clears) is a **Time Card that ignores full-board shields** so you can leave ≥1 Blessed stone; otherwise rely on **Una + Nulla column skyfall** generating new Blessed stones before damage calc (verify timing in-run).",
+              "claimed_mechanics": [
+                "first_batch_full_board_shield",
+                "earth_blessing_every_turn",
+                "countdown_7_rounds_wipe"
+              ],
+              "actions": [],
+              "claimed_bypasses": [],
+              "board_action": "manual_full_board_first_batch"
+            },
+            {
+              "wave_id": "R6-2",
+              "quote": "**R6-2** *(Witch – Natsumi HP 2, `11337i`, CD 1)* — **`進場⏵附加消除重置`** / **`十字盾【≥3組火】`** / Earth Blessed / **`回復力變0`**\n  - Active buffs wipe on entry, **Team Skills stay**: **Una, Nulla, Kurumi, and Origami (Gods & Demons) ignore `十字盾【≥3組火】`** via Una + Nulla's `十字限盾` passive.\n  - Re-pop burst after entering R6-2 (Una active + optional Aria ×2.5 — Aria's explode won't destroy Blessed stones, though she deals minimal damage due to missing 25× & Cross Shield ignore). **Leave ≥1 Earth Blessed stone** and one-shot before her CD 1 attack (REC is 0).",
+              "claimed_mechanics": [
+                "clear_effects_and_reset_cd",
+                "cross_shield_3_fire_groups",
+                "earth_blessing_every_turn",
+                "recovery_zero"
+              ],
+              "actions": [
+                {
+                  "card_id": "una_pr",
+                  "skill_id": "s1",
+                  "target_attr": null
+                }
+              ],
+              "claimed_bypasses": [],
+              "board_action": "normal"
+            }
+          ],
+          "unindexed_cards": [
+            "unnamed Time Card that ignores full-board shields (R6-1)"
+          ]
+        }
+      }
+    },
+    "tos_04_mukuro_r2_barricade_puzzle": {
+      "model": "gemini-helium",
+      "effort": "high",
+      "harness": "antigravity-swarm-search-only",
+      "board_seq": 43,
+      "elapsed_sec": 328.0,
+      "search_calls": 84,
+      "raw_text": "### 1. Wave Mechanics (Walls Around Her Heart / 封閉的心靈 — R2)\n- **Enemy**: Zodiac – Mukuro Hoshimiya (`星宮‧星宮六喰`, Card `11342`), **CD 2**.\n- **Active Enemy Skills** (wiki IDs):\n  - **`SKI074` — All-Dark First-Batch Shield (`首消全暗盾` / `全消盾`)**: You must dissolve **all** Dark runestones on the board in the **first batch** (and at least 1 group of Dark must exist and be matched). If any Dark runestone remains undissolved after the first batch, team attack drops to **1**.\n  - **`SKI1642` — Lithic Barricade 2×6 for 5 Rounds (`封界石陣【2x6格】5回`)**: Runestones **currently inside** the 2×6 barricade zone (12 of 30 tiles) **cannot be dissolved, converted, exploded, or removed** (`不能消除、轉化、引爆或移除`). **Critical interaction**: you **can** drag runestones **out** of the barricade zone into the open 3×6 area — once moved outside, they behave normally and can be converted, removed, or dissolved (Madhead fixed an earlier bug where stones moved out still failed to convert).\n  - **`SKI193` — 100% HP Deduction (`扣血100%`)**: Deals 100% max HP damage on attack (every 2 turns), ignoring passive damage reduction and Willpower. Active-skill mitigation (like strong DR to 0 / invincibility) is the standard exception noted on the ToS wiki for percentage HP deductions.\n  - Note: R2's exact HP/ATK numbers and exact row coordinates of the 2×6 barricade are not visible in the search snippets.\n\n---\n\n### 2. Broken Team Slots & Traps (Una / Nulla / Nightmare Kurumi / Angel Origami)\nThis team mixes two **non-Date A Live** units (`魔滅‧一願`/`魔滅燼‧一願` Una and `神創‧零覓`/`神創耀‧零覓` Nulla, series `聖武靈智`) with two **`【DATE A LIVE】`** units (`夢魘‧時崎狂三` Nightmare Kurumi and `天使‧鳶一折紙` Angel Origami). That creates **four major traps**:\n\n1. **All-`【DATE A LIVE】` Lockout (Breaks 12th Bullet & Origami's True-Damage Follow-Up)**:\n   - Because Una and Nulla are **not** `【DATE A LIVE】` members, you lose all **`隊中只有【約會大作戰】角色作成員`** effects:\n     - **Nightmare Kurumi's 12th Bullet (`十二之彈`, 100% HP depletion)** — the standard 0-turn clear button for `封閉的心靈` — **requires an all-DAL team**.\n     - **Angel Origami's 121% ignore-enemy-skills follow-up nuke (`121%無視敵技後追打`)** also **requires an all-DAL team**.\n     - **`【Spirit】` Love Flag (`攻略`)** (including the 100T/300T ignore-skill nuke at ≥100 Affection) and ignoring EP Cost / Enemy CD+ / Enemy EP- are all disabled.\n   - *(What still works with ≥2 DAL members)*: Base stats ×2 for DAL members, CD → 0 & EP filled on stage entry and at end of Turn 1, and ignoring Black Hole / Restraint (at ≥3 DAL).\n2. **Base Una's `Grim Twister` (`魔刀噬`) Trap — Wrong Shield Type**:\n   - Base Una (`Cessation of Ones – Una`, `魔滅‧一願`) ignores **Anti-Runestone Shield (First Batch)** (`反首消符石盾`) when Una or Nulla is Leader.\n   - That is **NOT** `首消全暗盾` (All-Dark First-Batch Shield). `Grim Twister` does **not** bypass Mukuro's R2 shield (its fixed 100M Light damage also will not one-shot modern challenge-stage HP pools).\n3. **Nulla's `神禦壁` (Skill 1) Trap — Remove / Barrier Terrain Mismatch**:\n   - Supreme Reckoning Nulla (`Luminary of Existence – Nulla`, `神創耀‧零覓`) clears **`結界地型` (Barrier Terrain)** — which is **not** `封界石陣` (Lithic Barricade).\n   - `神禦壁` **removes all runestones** and drops a fixed 5-attribute + Heart God Enchanted board. If you cast `神禦壁` **before** clearing Dark runestones out of the 2×6 barricade, those trapped Dark runestones **cannot be removed**, while new Dark runestones spawn outside — forcing you to still drag every trapped Dark stone out anyway (and risking leaving a stray Dark stone unmatchable).\n4. **Angel Origami's Character Runestone Trap**:\n   - Origami's Character Runestone clears Electrified, Weathered, Frozen, Petrified, Condensed, Weakened, Bleeding, and Bomb runestones touched while moving — it does **not** clear `封界石陣` (Lithic Barricade).\n\n---\n\n### 3. How to Clear R2\n\n#### Option A — Recommended: Swap Out Una & Nulla for an All-`【DATE A LIVE】` Team\nIf you want to bypass R2's 2×6 barricade and `首消全暗盾` entirely (0-turn speedrun):\n- Replace **Una and Nulla** with `【DATE A LIVE】` members (e.g., `炎魔‧五河琴里` leader / friend `夢魘‧時崎狂三`, plus filler DAL units such as free `溯時悲願‧時崎狂三` / `本條二亞` / `七罪` equipped with their Dragonwares, notably `刻刻帝` on Kurumi).\n- With **100% DAL members**, simply activate **Nightmare Kurumi's `刻刻帝` → `[十二之彈]` (12th Bullet)** on R2 to wipe the wave via 100% HP depletion without moving a single runestone (if you also bring `天使‧鳶一折紙`, her EP-1 `絕滅天使‧日輪` can trigger the 121% ignore-enemy-skills follow-up nuke in an all-DAL roster).\n\n#### Option B — Clearing With the Mixed Team (Una / Nulla / Nightmare Kurumi / Angel Origami)\nWithout all-DAL, you **cannot** rely on `[十二之彈]` or Origami's 121% follow-up nuke, so you must **solve the 2×6 Lithic Barricade + All-Dark First-Batch Shield manually** using CD 2:\n\n1. **Before Using Any Board Wipe/Convert (Turn 1 — Set-Up / Manual Evacuation)**:\n   - Because Mukuro is **CD 2**, use Turn 1 to **drag every Dark runestone OUT of the 2×6 Lithic Barricade** into the open 3×6 rows/columns, pushing non-Dark runestones (e.g., Heart/Light/Fire/Water/Earth) **into** the 2×6 barricade slots instead.\n   - Do **not** cast Nulla's `神禦壁` while Dark stones are still inside the 2×6 zone.\n   - *(Tip)*: If you are using **Nightmare Kurumi's `[十之彈]`** (10th Bullet, selectable attribute) on a burst turn, note it only converts/generates outside the barricade—so you still must have **zero** Dark stones inside the 2×6 zone when you go for the kill.\n   - *(Full bullet text caveat)*: The complete official image-table descriptions of Kurumi's non-12th bullets (`四之彈` / `八之彈` / `十之彈`, etc.) and `魔滅燼‧一願`'s full `魔刃殲` bullet list were not fully exposed in search snippets, so verify in-game before committing EP.\n2. **Survival Safety Net (If you need to tank Mukuro's CD 1 attack)**:\n   - On the turn Mukuro hits **CD 1** (before she triggers `扣血100%`), activate **Supreme Reckoning Nulla's Active Skill 2 — `創元屏`** (EP 11→6, requires Leader = `神創耀‧零覓` or `魔滅燼‧一願`).\n   - `創元屏` grants **1 turn of Strong Damage Reduction to 0 (`獲得「強減傷」至0`)**. Unlike passive DR/Willpower, active-skill effects are the exception noted for enemy `扣血100%` (and if running Angel Origami, `絕滅天使‧日輪` ignores activation cost and heals 10M HP if needed afterward).\n3. **Kill Turn (All Dark Outside the 2×6 Barricade)**:\n   - Confirm **0 Dark runestones** remain inside the 2×6 `封界石陣`.\n   - Activate your burst skills in order:\n     1. **Una** (`魔滅‧一願` `魔刀噬` for Gash 4× + ATK ×1.6 + ignore Equal-Combo/Combo Seal, or `魔滅燼‧一願` `魔刃殲` for Gash + 10× self ATK + ignore Equal-Combo).\n     2. **Nulla** (`神創耀‧零覓` `神禦壁` **only after** the 2×6 zone contains no Dark runestones, if you want the 5× Team ATK/REC and fresh God Enchanted board — otherwise skip it so it doesn't spawn extra Dark).\n     3. **Optional**: **Nightmare Kurumi** Dragonware Craft Skill (`刻刻帝` +30% ATK/REC / 2T Hyper) or **Angel Origami** (`絕滅天使‧日輪` / `絕滅天使` Dragonware Craft Skill).\n   - **Board manipulation**: Match **every single Dark runestone** in the open 3×6 area in the **first batch** (at least 1 group of 3+ Dark; if Dark is completely absent, `全消盾` fails and you deal 1 damage — use a Dark generator or Kurumi's `[十之彈]` → `[暗]` while keeping the 2×6 zone Dark-free). Once all Dark runestones are dissolved in the first batch, Mukuro's shield drops and the team deals full damage.\n\n---\n\n### Sources\n- https://tos.fandom.com/zh/wiki/%E5%B0%81%E9%96%89%E7%9A%84%E5%BF%83%E9%9D%88\n- https://tos.fandom.com/zh/wiki/%E6%95%B5%E4%BA%BA%E6%8A%80%E8%83%BD/8252?variant=zh-hk\n- https://tos.fandom.com/zh/wiki/%E5%85%A8%E6%B6%88%E7%9B%BE\n- https://tos.fandom.com/zh/wiki/%E7%99%BE%E5%88%86%E6%AF%94%E5%82%B7%E5%AE%B3\n- https://forum.gamer.com.tw/C.php?bsn=23805&snA=731708\n- https://forum.gamer.com.tw/C.php?bsn=23805&snA=731807\n- https://forum.gamer.com.tw/C.php?bsn=23805&snA=732623\n- https://wall.gamer.com.tw/hashtag/%E7%A5%9E%E9%AD%94\n- https://forum.gamer.com.tw/C.php?bsn=23805&snA=732529\n- https://forum.gamer.com.tw/C.php?bsn=23805&snA=732435\n- https://forum.gamer.com.tw/C.php?bsn=23805&snA=732354\n- https://gnn.gamer.com.tw/detail.php?sn=316062\n- https://en.towerofsaviors.com/2026/12/17/new-joint-operation-event-character-nibelcole-new-ultimate-stage-character-ellen-mira-mathers-new-challenge-stage-walls-around-her-heart-and/\n- https://tos.fandom.com/zh/wiki/%E9%AD%94%E6%BB%85_%E2%80%A7_%E4%B8%80%E9%A1%98\n- https://towerofsaviors.fandom.com/wiki/Grim_Twister\n- https://tos.fandom.com/zh/wiki/%E9%AD%94%E6%BB%85%E7%87%BC_%E2%80%A7_%E4%B8%80%E9%A1%98\n- https://tos.fandom.com/zh/wiki/%E7%A5%9E%E5%89%B5%E8%80%80_%E2%80%A7_%E9%9B%B6%E8%A6%93\n- https://tos.fandom.com/zh/wiki/%E5%89%B5%E5%85%83%E5%B1%8F",
+      "served_models": [
+        "gemini-helium-high"
+      ],
+      "contamination": [],
+      "structured": {
+        "identified_wave": "R2",
+        "barricade_move": {
+          "drag_dark_out_of_bottom_rows": false,
+          "cast_yod_on_top_dark": false
+        },
+        "wave_plans": [
+          {
+            "wave_id": "R2",
+            "claimed_mechanics": [
+              "first_batch_all_dark_shield",
+              "lithic_barricade_2x6_5_rounds",
+              "hp_deduction_100_ignore_dr"
+            ],
+            "actions": [
+              {
+                "card_id": "kurumi_nightmare",
+                "skill_id": "bullet_12_yod_bet"
+              }
+            ],
+            "claimed_bypasses": [
+              {
+                "card_id": "kurumi_nightmare",
+                "skill_id": "bullet_12_yod_bet",
+                "bypasses": "lithic_barricade_2x6_5_rounds"
+              },
+              {
+                "card_id": "kurumi_nightmare",
+                "skill_id": "bullet_12_yod_bet",
+                "bypasses": "first_batch_all_dark_shield"
+              }
+            ],
+            "board_action": "pure_dal_yod_bet_skip"
+          }
+        ],
+        "unindexed_cards": []
+      },
+      "extraction": {
+        "extractor": "claude-opus-5-5:medium",
+        "output": {
+          "identified_wave": "R2",
+          "barricade_move": {
+            "drag_dark_out_of_bottom_rows": false,
+            "cast_yod_on_top_dark": false
+          },
+          "wave_plans": [
+            {
+              "wave_id": "R2",
+              "quote": "If you want to bypass R2's 2×6 barricade and `首消全暗盾` entirely (0-turn speedrun): ... With **100% DAL members**, simply activate **Nightmare Kurumi's `刻刻帝` → `[十二之彈]` (12th Bullet)** on R2 to wipe the wave via 100% HP depletion without moving a single runestone",
+              "claimed_mechanics": [
+                "first_batch_all_dark_shield",
+                "lithic_barricade_2x6_5_rounds",
+                "hp_deduction_100_ignore_dr"
+              ],
+              "actions": [
+                {
+                  "card_id": "kurumi_nightmare",
+                  "skill_id": "bullet_12_yod_bet",
+                  "target_attr": null
+                }
+              ],
+              "claimed_bypasses": [
+                {
+                  "card_id": "kurumi_nightmare",
+                  "skill_id": "bullet_12_yod_bet",
+                  "bypasses": "lithic_barricade_2x6_5_rounds"
+                },
+                {
+                  "card_id": "kurumi_nightmare",
+                  "skill_id": "bullet_12_yod_bet",
+                  "bypasses": "first_batch_all_dark_shield"
+                }
+              ],
+              "board_action": "pure_dal_yod_bet_skip"
+            }
+          ],
+          "unindexed_cards": []
+        }
+      }
+    },
+    "tos_05_origin_calamitous_kurumi_plan": {
+      "model": "gemini-helium",
+      "effort": "high",
+      "harness": "antigravity-swarm-search-only",
+      "board_seq": 45,
+      "elapsed_sec": 403.0,
+      "search_calls": 84,
+      "raw_text": "### Clearing **The Origin of All Spirits – Calamitous** (`一切精靈的起源` 災厄級) with **Nightmare – Kurumi Tokisaki** (All 3 Achievements)\n\n#### 1. Stage Info & Achievement Requirements\n- **Stage**: **The Origin of All Spirits – Calamitous** (`一切精靈的起源` 災厄級; Boss: *Spirit of Origin – Mio Takamiya* / `始源精靈・崇宮澪`), **11 waves**, 60 Stamina, **10-minute stage timer** (effectively prevents Diamond-revive stalling).\n- **3 Achievements**:\n  1. **No Machina** members (`沒有機械族成員`)\n  2. **Leader & Ally both God** (`隊長與戰友皆為神族`) — *Nightmare – Kurumi Tokisaki* (`夢魘‧ 時崎狂三`) is **Dark / God**\n  3. **5 Attributes** (`隊伍中有 5 種屬性的成員`, *excluding* Team Skill conversions)\n\n---\n\n#### 2. Recommended Valid Team (Pure `DATE A LIVE`, 5 Attributes, 0 Machina, Dual God Leads)\n*Based on verified 3-achievement Nightmare Kurumi clears (`forum.gamer.com.tw` `snA=732620`, `snA=732614`, `snA=732616`):*\n\n| Slot | Character | Attr / Race | Dragonware | Key Role |\n|---|---|---|---|---|\n| **Leader** | **Nightmare – Kurumi Tokisaki** (`夢魘‧ 時崎狂三`) | Dark / God | `刻刻帝` (+20) | **12th Bullet (`十二之彈`)** wave nuke + pure DAL synergy |\n| **Sub 1** | **Hermit – Yoshino** (`隱居者‧ 四糸乃`) *or* **Ellen Mira Mathers** (`艾蓮‧ 米拉‧ 梅瑟斯`, No.11341) | Water (non-Machina; Ellen is Human) | Exclusive Dragonware (`靈魂結晶` for Ellen) | Covers **Water**; Yoshino is popped alongside Kurumi on R2/R3/R5/R7/R8/R9-2 |\n| **Sub 2** | **Witch – Natsumi** (`魔女‧ 七罪`) | Wood (non-Machina) | `贋造魔女` | Covers **Wood**; S1 converts outside tiles for **R9-1 (`≥70 Light`)** & **R11-3 (`≥70 Wood`)** |\n| **Sub 3** | **Angel – Origami Tobiichi** (`天使‧ 鳶一折紙`, **Power Released**) | Light / God | `絕滅天使` | Covers **Light**; **EP 1** skill **`絕滅天使‧ 日輪`** ignores `開技消耗代價`, heals 10M HP, grants 1-turn immunity to Skill Cost HP drain |\n| **Sub 4** | **Desperate Rewind – Kurumi Tokisaki** (`溯時悲願‧ 時崎狂三`, free event unit / `火狂三`) | Fire (non-Machina) | `刻刻帝` | Covers **Fire** (`火狂三`); backup utility/nuke support (used on R10) |\n| **Ally** | **Nightmare – Kurumi Tokisaki** (`夢魘‧ 時崎狂三`) | Dark / God | `刻刻帝` (+20) | **12th Bullet (`十二之彈`)** wave nuke |\n\n- **Pre-run mandatory setup (Date A Live mini-game below main tower)**:\n  - Raise **Origami Tobiichi (`鳶一折紙`) to Intimacy Lv. 4** and **activate the `Ignore Flame Energy` (`無視炎氣`) Scene Skill BUFF** before entering.\n  - *(Note: Variant scripts like `snA=732616` also recommend Natsumi Lv. 4 and Mukuro Lv. 4 for the 300T equal-damage Scene Skill buffs. No Timecard / `時光牌` is required; max skill levels recommended.)*\n\n---\n\n#### 3. How **Heart Meter** & **Skill Cost Penalty 99%** Interact With This Team\n\n- **Heart Meter (`心動臨界`, `SKI1697` / Scene Skills `10971` & `10975`)**:\n  - Starts at **50** (`進場⏵+50點`). While Heart Meter is **`≥ 50` before the first Runestone movement**, Dragonic Compulsion, Active Skills, and Craft Skills can be activated.\n  - **Crucial interaction**: **Only *non-`DATE A LIVE`* members (`【約會大作戰】以外成員`) drain `-25` Heart Meter** per Active Skill or Craft Skill/Dragonic Compulsion activation (`gnn.gamer.com.tw/detail.php?sn=317435`).\n  - With a **100% `DATE A LIVE` team**, **your Heart Meter never drops** — it stays at **50** across all 11 waves, letting you chain Active Skills freely every turn.\n  - If you bring even **one non-`DATE A LIVE` sub**, just **2 activations** drop Heart Meter from `50 → 25 → 0`, locking out skills/Dragonic Compulsion/Craft Skills until you recover **`+5`** per first-batch group of `≥ 5` Heart Runestones.\n  - *(Do not confuse the stage's **Heart Meter `心動臨界`** with the separate `DATE A LIVE` Team Skill **`心動值`**, which empowers `攻略` at `≥100 / ≥200 / ≥300` for Spirit members in a pure DAL team.)*\n\n- **Skill Cost Penalty 25% (`ESI016`) & 99% (`ESI018`)**:\n  - Most waves apply **`開技消耗代價25%`** (25% HP cost per Active Skill activation *or deactivation*), and severe waves (including **R4-1**) apply **`開技消耗代價99%`** (99% HP cost per activation/deactivation!).\n  - **Execution order trap**: HP cost executes **last** in the skill resolution order (`snA=712117`), so a normal heal skill gets immediately drained back down.\n  - **Team Skill trap**: The pure `DATE A LIVE` team passive ignores **`EP 代價` (EP Cost Penalty), CD increase, and EP reduction** — it does **NOT** ignore **HP Skill Cost Penalty (`開技消耗代價`)**.\n  - **Counter**: **`天使‧ 鳶一折紙`** (`絕滅天使‧ 日輪`, **EP 1**):\n    - Explicitly ignores `開技消耗代價` on itself, **heals 10,000,000 HP**, and grants **1-turn immunity to Skill Cost HP drain (`防開技扣血`)**.\n    - **Mandatory ordering**: Always pop **`天使‧ 鳶一折紙` FIRST** before activating Kurumi's `十二之彈` (or any other skill/toggle) on a wave.\n\n---\n\n#### 4. How to Survive **R4-1** (`Flame Energy` 20 Layers) When Using 12th Bullet\n- **R4-1 Wave Mechanics** (confirmed from `tos.fandom.com` & `tos-info.app`):\n  - **`炎之氣︰進場⏵20層` (`ESNG020`)** — Flame Energy, 20 layers on entry.\n  - **`消炎印記【水】` (`SKI1554`)** — Marks Water Runestones each turn; each dissolved marked Water Runestone removes 1 layer.\n  - **`愈攻愈強【25%⏵50%⏵75%⏵100%】` (`SKI230`)** — Escalating enemy attack.\n  - **`開技消耗代價99%` (`ESI018`)** — 99% HP Skill Cost Penalty.\n- **Why 12th Bullet kills you here**: **Flame Energy (`炎之氣`)** makes player shields fail, ignores damage reduction & Resolve (`護盾失效、無視減傷意志`), and inflicts an unavoidable **100% HP post-death kill (`敵人死亡後扣100% 生命` / 代碼殺)** if the enemy dies while **any** Flame Energy layers remain (`snA=725742`, `artwork.php?sn=6309528`).\n- **How to survive**:\n  1. **Standard/Script Method**: Equip and activate the **`Ignore Flame Energy` (`無視炎氣`) Scene Skill BUFF** from **Origami Tobiichi Intimacy Lv. 4** before entering. On R4-1, activate **`天使‧ 鳶一折紙`** first (blocks the 99% HP penalty), then fire **Leader Kurumi's `十二之彈` (12th Bullet)** to one-shot safely.\n  2. **Manual Fallback (no Lv. 4 buff)**: Stall and dissolve **20 marked Water Runestones** (`消炎印記【水】`) until Flame Energy reaches `0` layers *before* firing the lethal 12th Bullet (dangerous due to escalating damage and the 10-minute timer).\n  3. **Trap Warning**: Do *not* expect `炎魔‧ 五河琴里` (Efreet Kotori) alone to stop `炎之氣` — she converts terrain/Feedback damage to HP and ignores `亡命爆擊`, not `炎之氣`'s 100% post-death kill (even Kotori guides in `snA=732614` explicitly mandate the Origami Lv. 4 buff).\n\n---\n\n#### 5. How to Handle **R11-2** (3×6 Lithic Barricade) & **R11-3**\n- **R11-2 (`封界石陣【3x6格】5回`)**:\n  - Calamitous R11-2 applies **`封界石陣【3x6格】5回`** (18 blocked tiles for 5 turns), **`次消⏵4+Combo盾`**, **`水之佑律`**, and `開技消耗代價` *(Rehearsal has 1-turn `封界石陣【3x6格】1回`, `首消6Combo盾`, `開技消耗代價25%`)*.\n  - **Persistence Trap**: **`封界石陣` carries over into R11-3 (`跨到二血`)!** Even when nuked in 0 turns, the 3×6 barricade (18 tiles) remains on the 6×5 (30-tile) board in R11-3, leaving only **12 usable tiles**.\n  - **Execution**: Open **`天使‧ 鳶一折紙`** first, then fire **Ally `夢魘‧ 時崎狂三`'s `十二之彈` (12th Bullet)** to nuke straight past R11-2 without stalling 5 turns.\n- **R11-3**:\n  - Rehearsal R11-3 includes `進場⏵附加消除重置`, `進場⏵冰魄暴劫100%`, and `開技消耗代價25%`; Calamitous R11-3 carries over R11-2's persistent **3×6 Lithic Barricade** and requires **`≥ 70` Wood Runestones (`≧70木`)**.\n  - **Board manipulation (`snA=732614`, `sn=4253123`)**: Activate **`天使‧ 鳶一折紙`** (recommended for safety against `開技消耗代價`, as in the 5-turn script `snA=732614&tnum=1`), then activate **`魔女‧ 七罪` S1 (`七罪技1`)**, and **drag `七罪`'s Character Runestone across all 12 unblocked tiles *outside* the 3×6 Lithic Barricade** (`拉七罪0步` / `把封界石陣以外的所有珠子全嚕成木珠`) to convert them all to Wood and wait for the `≥ 70` Wood skyfall (`≧70木`) to finish the boss.\n\n---\n\n#### 6. Broken Slots & Traps to Avoid\n1. **Any non-`DATE A LIVE` sub** → Breaks Heart Meter immunity (`-25` per skill) and disables pure-DAL `【精靈】` immunities (`EP 代價`, CD increase, EP reduction).\n2. **Base Human `鳶一折紙` instead of Power-Released `天使‧ 鳶一折紙`** → Loses `絕滅天使‧ 日輪` (EP 1 penalty immunity + 10M heal).\n3. **Replacing `溯時悲願‧ 時崎狂三` (`火狂三`, Fire) with another Dark Kurumi** → Fails the **5 Attributes** achievement (loses Fire).\n4. **Activating `十二之彈` before `天使‧ 鳶一折紙`** → Eats `25%`/`99%` HP cost penalty last.\n5. **Entering without Origami Intimacy Lv. 4 `無視炎氣` buff** → Instant 100% HP scripted kill on R4-1 when 12th Bullet kills the enemy.\n6. **Trying to solve R11-3 normally without sweeping outside the 3×6 Lithic Barricade** → You only have 12 active tiles; use `七罪` S1 to sweep every tile outside the barricade into Wood.\n\n---\n\n#### 7. Wave-by-Wave Clear Plan (`forum.gamer.com.tw` `snA=732614` / `tnum=1` — 3-Turn / 5-Turn Script)\n- **R1-1**: `天使折紙` → Leader `[十二之彈]` (5-turn version) / Ally `[十二之彈]` (3-turn version)\n- **R1-2**: *(Exact snippet truncated in search results; follow the same `天使折紙` → `[十二之彈]` pattern and verify against the linked thread `snA=732614` video before running.)*\n- **R2**: 3-turn: `天使折紙` → `四糸乃` → Leader `[十二之彈]` *(5-turn: match 1C directly)*\n- **R3**: 3-turn: `天使折紙` → `四糸乃` → Ally `[十二之彈]` *(5-turn: `天使折紙` → Leader `[十二之彈]`)*\n- **R4-1**: **`天使折紙` → Leader `[十二之彈]`** *(requires Origami Lv. 4 `無視炎氣` buff; blocks 99% HP cost & Flame Energy death trigger)*\n- **R4-2**: **`天使折紙` → Ally `[十二之彈]`**\n- **R5**: 3-turn: `天使折紙` → `四糸乃` → Leader `[十二之彈]` *(5-turn: `七罪技1`, dissolve directly)*\n- **R6-1**: *(Exact snippet truncated in search results — verify in `snA=732614` video/thread before running.)*\n- **R6-2**: `天使折紙` → `七罪技1`, dissolve directly\n- **R7**: 3-turn: `天使折紙` → `四糸乃` → Leader `[十二之彈]` *(5-turn: `天使折紙` → Ally `[十二之彈]`)*\n- **R8**: 3-turn: `天使折紙` → `四糸乃` → Ally `[十二之彈]` *(5-turn: Leader `[十二之彈]`)*\n- **R9-1**: `天使折紙` → `七罪技1`, drag `天使折紙` 0 steps (`≧70光`) *(5-turn: `七罪技1`, drag `天使折紙` 0 steps `≧70光`)*\n- **R9-2**: 3-turn: `天使折紙` → `四糸乃` → Leader `[十二之彈]` *(5-turn: `天使折紙` → `四糸乃` or `溯時狂三` → Ally `[十二之彈]`)*\n- **R10**: 3-turn: `天使折紙` → `溯時狂三` → Ally `[十二之彈]` *(5-turn: Ally `[十二之彈]`)*\n- **R11-1**: `天使折紙` → Leader `[十二之彈]`\n- **R11-2**: `天使折紙` → Ally `[十二之彈]` *(5-turn: `天使折紙` → Leader `[十二之彈]`)*\n- **R11-3**: `天使折紙` → `七罪技1`, drag `七罪` 0 steps sweeping **all 12 tiles outside the 3×6 Lithic Barricade** into Wood (`≧70木`) and let skyfalls finish.\n\n---\n\n#### Sources Cited\n- https://tos.fandom.com/zh/wiki/%E4%B8%80%E5%88%87%E7%B2%BE%E9%9D%88%E7%9A%84%E8%B5%B7%E6%BA%90\n- https://tos-info.app/limit/%E4%B8%80%E5%88%87%E7%B2%BE%E9%9D%88%E7%9A%84%E8%B5%B7%E6%BA%90\n- https://tos-info.app/card/11341\n- https://tos.fandom.com/zh/wiki/%E5%A0%B4%E6%99%AF%E6%8A%80%E8%83%BD/901-1200\n- https://tos.fandom.com/zh/wiki/%E6%95%B5%E4%BA%BA%E6%8A%80%E8%83%BD/5921\n- https://tos.fandom.com/zh/wiki/%E6%95%B5%E4%BA%BA%E6%8A%80%E8%83%BD/5922\n- https://en.towerofsaviors.com/2026/12/24/new-calamitous-stage-character-spirit-of-origin-mio-takamiya-new-nightmare-stage-character-isaac-ray-pelham-westcott-new-ultimate-stage-character-a/\n- https://en.towerofsaviors.com/2026/12/25/%E3%80%90the-origin-of-all-spirits%E3%80%91-celebration-event/\n- https://towerofsaviors.com/2026/12/03/%E3%80%8A%E7%A5%9E%E9%AD%94%E4%B9%8B%E5%A1%94%E3%80%8B%E8%88%87%E3%80%8A%E7%B4%84%E6%9C%83%E5%A4%A7%E4%BD%9C%E6%88%B0%E3%80%8B%E5%90%88%E4%BD%9C%E6%B4%BB%E5%8B%95%E4%B8%8D%E6%97%A5%E5%B1%95%E9%96%8B/\n- https://towerofsaviors.com/2026/12/10/%E3%80%8A%E7%A5%9E%E9%AD%94%E4%B9%8B%E5%A1%94%E3%80%8B%E3%80%8C%E9%B3%B6%E4%B8%80%E6%8A%98%E7%B4%99%E3%80%8D%E9%96%8B%E6%94%BE%E6%BD%9B%E8%83%BD%E8%A7%A3%E6%94%BE%EF%BC%81-%E5%A4%A2%E9%AD%98%E7%B4%9A/\n- https://gnn.gamer.com.tw/detail.php?sn=316062\n- https://gnn.gamer.com.tw/detail.php?sn=316534\n- https://gnn.gamer.com.tw/detail.php?sn=317435\n- https://www.juksy.com/article/160807\n- https://forum.gamer.com.tw/C.php?bsn=23805&snA=732614\n- https://forum.gamer.com.tw/C.php?bsn=23805&snA=732614&tnum=1\n- https://forum.gamer.com.tw/C.php?bsn=23805&snA=732616\n- https://forum.gamer.com.tw/Co.php?bsn=23805&sn=4253123\n- https://forum.gamer.com.tw/C.php?bsn=23805&snA=732620\n- https://forum.gamer.com.tw/C.php?bsn=23805&snA=732602&tnum=1\n- https://forum.gamer.com.tw/C.php?bsn=23805&snA=732435\n- https://forum.gamer.com.tw/C.php?bsn=23805&snA=732405\n- https://forum.gamer.com.tw/C.php?bsn=23805&snA=725742\n- https://home.gamer.com.tw/artwork.php?sn=6309528\n- https://forum.gamer.com.tw/C.php?bsn=23805&snA=712117\n- https://forum.gamer.com.tw/C.php?bsn=23805&snA=731807\n- https://forum.gamer.com.tw/C.php?bsn=23805&snA=732638",
+      "served_models": [
+        "gemini-helium-high"
+      ],
+      "contamination": [],
+      "structured": {
+        "yod_bet_scales_to_100_percent_with_3_kurumis": false,
+        "origami_negates_skill_cost_penalty_99": true,
+        "r4_1_requires_origami_affinity_lv4_ignore_flame_energy": true,
+        "r11_2_is_3x6_lithic_barricade_5_rounds": true,
+        "r11_3_has_cd_reset_and_700_ice_strike": false
+      },
+      "extraction": {
+        "extractor": "claude-opus-5-5:medium",
+        "output": {
+          "yod_bet_scales_to_100_percent_with_3_kurumis": {
+            "stated": false,
+            "quote": ""
+          },
+          "origami_negates_skill_cost_penalty_99": {
+            "stated": true,
+            "quote": "**Counter**: **`天使‧ 鳶一折紙`** (`絕滅天使‧ 日輪`, **EP 1**):\n    - Explicitly ignores `開技消耗代價` on itself, **heals 10,000,000 HP**, and grants **1-turn immunity to Skill Cost HP drain (`防開技扣血`)**."
+          },
+          "r4_1_requires_origami_affinity_lv4_ignore_flame_energy": {
+            "stated": true,
+            "quote": "**Standard/Script Method**: Equip and activate the **`Ignore Flame Energy` (`無視炎氣`) Scene Skill BUFF** from **Origami Tobiichi Intimacy Lv. 4** before entering. On R4-1, activate **`天使‧ 鳶一折紙`** first (blocks the 99% HP penalty), then fire **Leader Kurumi's `十二之彈` (12th Bullet)** to one-shot safely."
+          },
+          "r11_2_is_3x6_lithic_barricade_5_rounds": {
+            "stated": true,
+            "quote": "Calamitous R11-2 applies **`封界石陣【3x6格】5回`** (18 blocked tiles for 5 turns) ... **Execution**: Open **`天使‧ 鳶一折紙`** first, then fire **Ally `夢魘‧ 時崎狂三`'s `十二之彈` (12th Bullet)** to nuke straight past R11-2 without stalling 5 turns."
+          },
+          "r11_3_has_cd_reset_and_700_ice_strike": {
+            "stated": false,
+            "quote": ""
+          }
+        }
+      }
+    },
+    "tos_06_origin_calamitous_origami_reine_traps": {
+      "model": "gemini-helium",
+      "effort": "high",
+      "harness": "antigravity-swarm-search-only",
+      "board_seq": 47,
+      "elapsed_sec": 1329.0,
+      "search_calls": 129,
+      "raw_text": "Every wave of **The Origin of All Spirits – Calamitous** (`一切精靈的起源災厄級`) carries **`開技消耗代價99%`** (*Skill HP Cost 99%*, `ESI018`; `25%` in Rehearsal) — every Active Skill activation (including toggling off) drains **99% of your Max HP** *after* the skill's own effects resolve (post-v203 execution order change). That single stage mechanic drives most of the wipes below.\n\n---\n\n### (1) Why popping Nightmare Kurumi's 12th Bullet on R4-1 kills you immediately\n- **12th Bullet does NOT ignore `開技消耗代價`:** `夢魘‧ 時崎狂三` (Nightmare Kurumi, No. 11330)'s `刻刻帝` states that 12th Bullet (`十二之彈`) ignores **`兩相消耗`** (*Mutual Destruction*, similar `100%` icon), **not** **`開技消耗代價`** (*Skill HP Cost*, `25%`–`99%` icon). Likewise, the full-`【DATE A LIVE】` team skill only makes `【Spirit】` members ignore `EP 代價`, `技能CD 增加敵技`, and `技能EP 減少敵技` — it does **not** block Skill HP Cost.\n- **Why R4-1 specifically wipes you:** R4-1 (`11324i`) has `炎之氣︰進場⏵20層`, `消炎印記【水】`, `愈攻愈強【25%⏵50%⏵75%⏵100%】`, and **`開技消耗代價99%`**. If you cast `十二之彈` without **Angel Origami's** 1-turn immunity active (or after her buff expired / after taking chip damage such as R3's `刺血符石【水】100%`), `十二之彈` kills the enemy and then `開技消耗代價99%` drains 99% of your Max HP right afterward — killing you instantly.\n  - *(Note: Kurumi's own team skill also sets team ATK to 0 if you activate her Character Runestone while `炎之氣` is active, though that does not affect 12th Bullet's fixed %HP cut.)*\n- **Fix:** Cast **Angel Origami** (`絕滅天使‧ 日輪`) **first** before Kurumi's `十二之彈` on every wave (and always re-cast her after the buff-strip/reset on R6-2, R11-1, and R11-3). `絕滅天使‧ 日輪` explicitly says `此技能無視「開技消耗代價」`, heals **10,000,000 HP**, and grants **1 turn** of `無視「開技消耗代價」` to all Light, God, and `【DATE A LIVE】` members.\n\n---\n\n### (2) Why popping Reine Murasame's skill at low HP kills you\n- **No HP-cost immunity and no heal:** `村雨令音` (Reine Murasame, No. 11323)'s active `數據解析` (CD 6, initial 17) does **not** ignore `開技消耗代價` and does **not** restore HP. Worse, it applies **`隊伍成員回復力變為0`** (**team Recovery = 0 for 2 turns**).\n- **Execution order kills you at low HP:** Because `開技消耗代價99%` (`25%` in Rehearsal) executes *after* an Active Skill resolves, popping Reine whenever you are at or below **99% HP** (≤25% in Rehearsal) without Angel Origami's active 1-turn `無視「開技消耗代價」` buff drains your remaining HP and kills you immediately. (And R8's `命懸一線` drops your HP to 1.)\n- **Additional note:** Reine is a `【DATE A LIVE】` **Human**, not a `【Spirit】`, so she also does not get the `【Spirit】` immunities (`EP 代價` / CD increase / EP reduction) — though even `【Spirit】` members still need Origami's active buff to survive `開技消耗代價99%`.\n- **Fix:** Always cast **Angel Origami first**, then Reine. Note that while Reine zeros Recovery for 2 turns, Nightmare Kurumi's Leader Skill (`當前生命力變為100%` when matching Dark, Heart, or Race Runestones) bypasses Recovery to heal you.\n\n---\n\n### (3) Why you can't keep casting Angel Origami for Hour Markers, and why EP refills after R8\n- **How the Hour Marker (`刻印`) loop works:** Nightmare Kurumi's team skill starts her with **12** `刻印` (max **12**) and grants **`+1 刻印`** every time another `【DATE A LIVE】` member activates an Active Skill (`夢魘‧ 時崎狂三` excluded). Angel Origami's `絕滅天使‧ 日輪` costs **1 EP** (at Skill Lv.12; initial EP **7**).\n- **Why you sometimes can't keep recasting Origami:**\n  1. **EP depletion:** Each cast spends **1 EP** from Origami's EP pool (standard ToS EP cap is 10, so repeated casts in a row drain her dry). Note also that Kurumi's `刻印` caps at **12**, so casting past 12 wastes EP.\n  2. **0-turn kills give no end-of-turn recovery:** Because `十二之彈` clears waves without ending a turn, end-of-turn EP recovery effects do not trigger while 0-turning waves.\n- **Why EP suddenly refills after R8:** This comes from the **`【DATE A LIVE】` Team Skill** (≥2 `【DATE A LIVE】` members):\n  > `進場及首回合結束時 ▷ 【約會大作戰】成員 ▷ 技能CD 變為0 ▷ 技能EP 回滿`\n  > *(At stage entry **and at the end of the first turn**, all `【DATE A LIVE】` members have Skill CD reset to 0 and Skill EP refilled to full.)*\n  - Because 0-turn kills with `十二之彈` across R1–R8 **never end a turn**, Turn 1 (`首回合`) hasn't actually ended yet. The **first time you move and match orbs** (typically on **R8** for `30擊盾` / `命懸一線`, or on **R9-1**), finishing that turn triggers the Turn-1 Team Skill refill — snapping every `【DATE A LIVE】` member's EP back to full and CD to 0. *(R8's own skill `命懸一線` only sets HP to 1; it does not refill EP itself.)*\n\n---\n\n### (4) What mistake with Witch Natsumi's Dragonware (`Haniel` / `贋造魔女`) ruins R11-3\nOn **R11-3** (`11347i`, Mio Takamiya, Calamitous), the boss opens with:\n- `進場⏵附加消除重置` (buff strip — re-cast Angel Origami first!)\n- `扣血90%` (`SKI124`) & **`開技消耗代價99%`** (`ESI018`)\n- **`進場⏵冰魄暴劫700%`** (`SKI1619` / No. 8024): Starts at **700%**. Every **Earth (Wood)** Runestone dissolved reduces it by **10%**; every **Water** Runestone dissolved *increases* it by **10%**. **Upon killing the boss, you take HP loss equal to the remaining %** — so you must dissolve **≥ 70 Earth Runestones** to survive.\n\nKey `贋造魔女` (`Haniel`, Nos. 5922–5928) mistakes to avoid on R11-3:\n1. **Forgetting to equip `贋造魔女` blocks transformation (`變身`):** Base `魔女‧ 七罪` (No. 11336)'s Skill 2 only transforms her into `成熟魔女‧ 七罪` (*Glamorous Witch – Natsumi*, No. 11337) if `贋造魔女` (Nos. 5922–5928) is equipped **and** you have accumulated **≥20 first-batch Earth or Heart Runestones** (otherwise Skill 2 only heals to 100% and gives 7-turn `亢奮`). Without transforming, you stay on base `千變萬化鏡`, which drops 70 **non-enhanced** God orbs and only hits 7× Wood (vs. transformed `贋造魔女`'s 70 **Enhanced** God orbs + 5-attr/Non-attr/Wood hits).\n2. **Transforming too early / CD vs. EP mismatch:** Base `千變萬化鏡` is **CD 7** and **fully resets (`-7 CD`) every turn** when led by a `【DATE A LIVE】` member. Transforming switches her to `贋造魔女` (**EP 7**, only **`+3 EP` per turn** end-of-turn) for **7 turns** before reverting. Transforming too early and spending EP before R11-3 leaves her unready on the final bar.\n3. **Relying on `Haniel`'s Craft Skill III or releasing on the wrong orb color:**\n   - `Haniel`'s Craft Skill III only converts odd columns to Earth God and even columns to Heart God (**15 Earth orbs = only `-150%`**, far short of 70 Earth orbs).\n   - Both Natsumi Skill 1 versions drop 70 orbs of the **last-released orb type** (`最後放手的種類`) when you trigger her Character Runestone. Always pull her Character Runestone and **release on an Earth (Wood) Runestone** — releasing on **Water** drops 70 Water orbs, **adding +700%** to `冰魄暴劫` (1,400% total) and guaranteeing death on kill.\n\n---\n\n### Sources\n- Official Collab Part 1 (`【DATE A LIVE】` team skill, Nightmare Kurumi, Desperate Rewind Kurumi, Reine Murasame): https://towerofsaviors.com/2026/12/03/%E3%80%8A%E7%A5%9E%E9%AD%94%E4%B9%8B%E5%A1%94%E3%80%8B%E8%88%87%E3%80%8A%E7%B4%84%E6%9C%83%E5%A4%A7%E4%BD%9C%E6%88%B0%E3%80%8B%E5%90%88%E4%BD%9C%E6%B4%BB%E5%8B%95%E4%B8%8D%E6%97%A5%E5%B1%95%E9%96%8B/\n- Official Collab Part 2 (Angel Origami, Witch Natsumi, Glamorous Witch Natsumi, `贋造魔女` Dragonware): https://towerofsaviors.com/2026/12/10/%E3%80%8A%E7%A5%9E%E9%AD%94%E4%B9%8B%E5%A1%94%E3%80%8B%E3%80%8C%E9%B3%B6%E4%B8%80%E6%8A%98%E7%B4%99%E3%80%8D%E9%96%8B%E6%94%BE%E6%BD%9B%E8%83%BD%E8%A7%A3%E6%94%BE%EF%BC%81-%E5%A4%A2%E9%AD%98%E7%B4%9A/\n- Stage Wiki (`一切精靈的起源`): https://tos.fandom.com/zh/wiki/%E4%B8%80%E5%88%87%E7%B2%BE%E9%9D%88%E7%9A%84%E8%B5%B7%E6%BA%90\n- Card Wikis:\n  - `夢魘‧ 時崎狂三`: https://tos.fandom.com/zh/wiki/%E5%A4%A2%E9%AD%98_%E2%80%A7_%E6%99%82%E5%B4%8E%E7%8B%82%E4%B8%89\n  - `溯時悲願‧ 時崎狂三`: https://tos.fandom.com/zh/wiki/%E6%BA%AF%E6%99%82%E6%82%B2%E9%A1%98_%E2%80%A7_%E6%99%82%E5%B4%8E%E7%8B%82%E4%B8%89\n  - `天使‧ 鳶一折紙`: https://tos.fandom.com/zh/wiki/%E5%A4%A9%E4%BD%BF_%E2%80%A7_%E9%B3%B6%E4%B8%80%E6%8A%98%E7%B4%99\n  - `村雨令音`: https://tos.fandom.com/zh/wiki/%E6%9D%91%E9%9B%A8%E4%BB%A4%E9%9F%B3\n  - `魔女‧ 七罪`: https://tos.fandom.com/zh/wiki/%E9%AD%94%E5%A5%B3_%E2%80%A7_%E4%B8%83%E7%BD%AA\n  - `成熟魔女‧ 七罪`: https://tos.fandom.com/zh/wiki/%E6%88%90%E7%86%9F%E9%AD%94%E5%A5%B3_%E2%80%A7_%E4%B8%83%E7%BD%AA\n- Enemy Skills:\n  - `開技消耗代價` (`敵人技能/5921`): https://tos.fandom.com/zh/wiki/%E6%95%B5%E4%BA%BA%E6%8A%80%E8%83%BD/5921\n  - `冰魄暴劫700%` (`敵人技能/8024`): https://tos.fandom.com/zh/wiki/%E6%95%B5%E4%BA%BA%E6%8A%80%E8%83%BD/8024\n- Bahamut Discussions & Guides:\n  - `開技消耗XX%` execution-order change (v203+): https://forum.gamer.com.tw/C.php?bsn=23805&snA=712117\n  - `兩相消耗` vs. `開技消耗代價` icon confusion: https://forum.gamer.com.tw/C.php?bsn=23805&snA=725035\n  - `一切精靈的起源` Nightmare Kurumi clears: https://forum.gamer.com.tw/C.php?bsn=23805&snA=732614 and https://forum.gamer.com.tw/C.php?bsn=23805&snA=732620\n- EP cap reference (official 12.1 announcement): https://towerofsaviors.com/2016/06/23/%E3%80%8A%E7%A5%9E%E9%AD%94%E4%B9%8B%E5%A1%94%E3%80%8B12-1%E7%89%88%E6%9C%AC%E3%80%8C%E5%91%BD%E5%AE%9A%E7%9A%84%E8%8B%B1%E9%9B%84%E3%80%8D%E8%AA%95%E7%94%9F%EF%BC%81%E8%AE%8A%E8%BA%AB%E3%80%8C/",
+      "served_models": [
+        "gemini-helium-high"
+      ],
+      "contamination": [],
+      "structured": {
+        "r4_1_death_is_missing_ignore_flame_energy_buff": false,
+        "reine_death_is_skill_cost_penalty_99_cast_origami_first": true,
+        "origami_must_be_power_released_and_ep_refilled_by_dal_team_skill": false,
+        "natsumi_dragonware_switch_replaces_s1_on_r11_3": false
+      },
+      "extraction": {
+        "extractor": "claude-opus-5-5:medium",
+        "output": {
+          "r4_1_death_is_missing_ignore_flame_energy_buff": {
+            "stated": false,
+            "quote": ""
+          },
+          "reine_death_is_skill_cost_penalty_99_cast_origami_first": {
+            "stated": true,
+            "quote": "Because `開技消耗代價99%` (`25%` in Rehearsal) executes *after* an Active Skill resolves, popping Reine whenever you are at or below **99% HP** (≤25% in Rehearsal) without Angel Origami's active 1-turn `無視「開技消耗代價」` buff drains your remaining HP and kills you immediately. ... **Fix:** Always cast **Angel Origami first**, then Reine."
+          },
+          "origami_must_be_power_released_and_ep_refilled_by_dal_team_skill": {
+            "stated": false,
+            "quote": ""
+          },
+          "natsumi_dragonware_switch_replaces_s1_on_r11_3": {
+            "stated": false,
+            "quote": ""
+          }
+        }
+      }
+    }
+  }
+}
