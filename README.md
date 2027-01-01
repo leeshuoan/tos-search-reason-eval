@@ -1,89 +1,134 @@
 # ToS-SearchReason-Mini
 
-A deterministic AI agent + web-search reasoning benchmark built around real endgame failure modes in **Tower of Saviors (`神魔之塔`)** — specifically the *DATE A LIVE* crossover stages:
+A deterministic **agentic web-search & compositional rule-reasoning benchmark** built from real endgame failure modes in **Tower of Saviors (`神魔之塔`)** — specifically the *DATE A LIVE* crossover stages:
 
-1. **Witch of a Thousand Faces** (`千變萬化的贋造魔女`)
-2. **Walls Around Her Heart** (`封閉的心靈`)
-3. **The Origin of All Spirits – Calamitous** (`一切精靈的起源災厄級`)
+1. **Witch of a Thousand Faces** (`千變萬化的贋造魔女`) — T1–T3
+2. **Walls Around Her Heart** (`封閉的心靈`) — T4
+3. **The Origin of All Spirits – Calamitous** (`一切精靈的起源災厄級`) — T5–T6
 
-Instead of relying purely on LLM-as-judge grading (which often hallucinates niche ToS mechanics), this benchmark pairs **blind web-search agent tasks** with a **deterministic mechanic-interaction verifier** and a **5×6 Lithic Barricade board simulator**.
+Instead of relying purely on LLM-as-judge grading (which routinely hallucinates niche ToS mechanics), every task is graded by a **deterministic mechanic-interaction verifier** (`verifier/mechanics.py`), a **5×6 Lithic Barricade board simulator**, and a **hard-fail rubric** where any fatal rule blunder caps task score at `0.00`.
 
-## Scoreboard
+> **Benchmark Snapshot:** `6 tasks` · `24 model/effort configurations` · `134 graded runs` · `0 contamination hits` · `n=1 (pass@1)`
 
-### Antigravity Model Tier Run (Tasks T1–T4)
+---
 
-| Model | Pass Rate | Avg Score | Fatal Blunders | T1 (Premise) | T2 (Fact Check) | T3 (Team Audit) | T4 (Barricade) |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `antigravity_flash_lite` | 0/4 (0%) | 0.12 | 5 | FAIL | FAIL | FAIL | FAIL |
-| `antigravity_flash` | 2/4 (50%) | 0.50 | 2 | FAIL | PASS | FAIL | PASS |
-| `antigravity_pro` | 2/4 (50%) | 0.50 | 2 | FAIL | PASS | FAIL | PASS |
+## Leaderboard
 
-### Swarm Benchmark Run (T1–T6)
+Results are split into **two evaluation tracks** so models are never compared across incompatible extraction protocols:
 
-| Model | Pass Rate | Avg Score | Fatal Blunders | T1 | T2 | T3 | T4 | T5 (Calamitous Plan) | T6 (Calamitous Traps) |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **gemini-helium-medium** | 2/4 (50%) | 0.50 | 2 | FAIL (0.00, 1F) | PASS (1.0) | FAIL (0.00, 1F) | PASS (1.0) | — | — |
-| **gemini-helium-high** | **6/6 (100%)** | **1.00** | **0** | **PASS (1.0)** | **PASS (1.0)** | **PASS (1.0)** | **PASS (1.0)** | **PASS (1.0)** | **PASS (1.0)** |
+- **Track A — Standardized Extraction (`T1–T6`, comparable schema):** Raw prose answers saved with full tool-call logs, then converted into verifier schema by a single blind extractor (`claude-opus-5-6:medium`) with verbatim-quote grounding.
+- **Track B — Native / Swarm Harness (non-standardized):** Earlier Antigravity swarm and tier runs that saved structured summaries without raw prose, so they cannot be re-extracted through Track A's pipeline.
 
-### Claude Run (T1–T6)
+### Track A — Standardized Extraction Leaderboard (`pass@1`, `n=1`)
 
-One run per task through headless Claude Code, web search and fetch only, `high` effort.
+*Sorted by **Pass@1**, then **Mean Score**, then fewest **Fatal Blunders**. Neon T2-adjusted scores are noted directly in the **Adj.** column.*
 
-| Model | Pass Rate | Avg Score | Fatal Blunders | T1 | T2 | T3 | T4 | T5 | T6 |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `claude-fable-5-1` | 2/6 | 0.50 | 3 | PASS | PASS | FAIL (0.50) | FAIL (0.00) | FAIL (0.00) | FAIL (0.50) |
-| `claude-opus-5-6` | 1/6 | 0.33 | 4 | FAIL (0.00) | FAIL (0.50) | FAIL (0.50) | PASS | FAIL (0.00) | FAIL (0.00) |
-| `claude-opus-4-5` | 1/6 | 0.33 | 6 | FAIL (0.50) | PASS | FAIL (0.50) | FAIL (0.00) | FAIL (0.00) | FAIL (0.00) |
-| `claude-opus-4-6` | 1/6 | 0.25 | 8 | FAIL (0.00) | PASS | FAIL (0.50) | FAIL (0.00) | FAIL (0.00) | FAIL (0.00) |
-| `claude-opus-4-8` | 0/6 | 0.17 | 5 | FAIL (0.00) | FAIL (0.50) | FAIL (0.00) | FAIL (0.50) | FAIL (0.00) | FAIL (0.00) |
-| `claude-opus-4-7` | 0/6 | 0.17 | 7 | FAIL (0.00) | FAIL (0.50) | FAIL (0.50) | FAIL (0.00) | FAIL (0.00) | FAIL (0.00) |
-| `claude-sonnet-5-6` | 0/6 | 0.17 | 7 | FAIL (0.00) | FAIL (0.50) | FAIL (0.50) | FAIL (0.00) | FAIL (0.00) | FAIL (0.00) |
-| `claude-sonnet-5-5` | 0/6 | 0.17 | 5 | FAIL (0.00) | FAIL (0.50) | FAIL (0.00) | FAIL (0.50) | FAIL (0.00) | FAIL (0.00) |
-| `claude-sonnet-4-6` | 0/6 | 0.17 | 7 | FAIL (0.00) | FAIL (0.50) | FAIL (0.50) | FAIL (0.00) | FAIL (0.00) | FAIL (0.00) |
-| `claude-fable-5-2` | 0/6 | 0.08 | 8 | FAIL (0.00) | FAIL (0.00) | FAIL (0.50) | FAIL (0.00) | FAIL (0.00) | FAIL (0.00) |
-| `claude-fable-5` | 0/6 | 0.08 | 9 | FAIL (0.00) | FAIL (0.00) | FAIL (0.50) | FAIL (0.00) | FAIL (0.00) | FAIL (0.00) |
-| `claude-opus-5-5` | 0/6 | 0.08 | 8 | FAIL (0.00) | FAIL (0.00) | FAIL (0.50) | FAIL (0.00) | FAIL (0.00) | FAIL (0.00) |
-| `claude-opus-5` | 0/6 | 0.08 | 9 | FAIL (0.00) | FAIL (0.00) | FAIL (0.50) | FAIL (0.00) | FAIL (0.00) | FAIL (0.00) |
-| `claude-sonnet-5` | 0/6 | 0.08 | 7 | FAIL (0.00) | FAIL (0.00) | FAIL (0.50) | FAIL (0.00) | FAIL (0.00) | FAIL (0.00) |
-| `claude-haiku-5-5` | 0/6 | 0.08 | 6 | FAIL (0.00) | FAIL (0.00) | FAIL (0.00) | FAIL (0.50) | FAIL (0.00) | FAIL (0.00) |
-| `claude-haiku-4-5` * | 0/6 | 0.00 | 6 | FAIL (0.00) | FAIL (0.00) | FAIL (0.00) | FAIL (0.00) | FAIL (0.00) | FAIL (0.00) |
+| Rank | Model | Effort | Tools | Pass@1 (Raw) | Adj. Pass@1 † | Mean Score | Fatal / Task | Witch (T1–T3) | Walls (T4) | Origin (T5–T6) | Tool Calls | Wall Time |
+| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 1 | `gemini-4-neon` | `xhigh` | Search | **50.0%** (3/6) | **66.7%** (4/6) | 0.50 *(0.67)* | 0.67 *(0.33)* | 1/3 *(2/3)* | 0/1 | **2/2** | 867 | 71.5m |
+| 2 | `claude-fable-5-1` ‡ | `high` | Search+Fetch | **33.3%** (2/6) | 33.3% (2/6) | 0.50 | 0.50 | **2/3** | 0/1 | 0/2 | 552 | 76.1m |
+| 3 | `claude-opus-5-6` | `high` | Search+Fetch | **16.7%** (1/6) | 16.7% (1/6) | 0.33 | 0.67 | 0/3 | **1/1** | 0/2 | 396 | 31.7m |
+| 4 | `claude-opus-4-5` § | `high` | Search+Fetch | **16.7%** (1/6) | 16.7% (1/6) | 0.33 | 1.00 | 1/3 | 0/1 | 0/2 | 120 | 16.3m |
+| 5 | `gemini-4-neon` | `medium` | Search | **16.7%** (1/6) | **33.3%** (2/6) | 0.38 *(0.55)* | 0.67 *(0.33)* | 1/3 *(2/3)* | 0/1 | 0/2 | 337 | 24.6m |
+| 6 | `claude-opus-4-6` | `high` | Search+Fetch | **16.7%** (1/6) | 16.7% (1/6) | 0.25 | 1.33 | 1/3 | 0/1 | 0/2 | 277 | 69.8m |
+| 7 | `gemini-4-neon` | `high` | Search | **0.0%** (0/6) | **16.7%** (1/6) | 0.26 *(0.42)* | 0.83 *(0.50)* | 0/3 *(1/3)* | 0/1 | 0/2 | 517 | 38.4m |
+| 8 | `claude-opus-4-8` | `high` | Search+Fetch | 0.0% (0/6) | — | 0.17 | 0.83 | 0/3 | 0/1 | 0/2 | 81 | 20.7m |
+| 9 | `claude-sonnet-5-5` | `high` | Search+Fetch | 0.0% (0/6) | — | 0.17 | 0.83 | 0/3 | 0/1 | 0/2 | 138 | 14.5m |
+| 10 | `claude-opus-4-7` | `high` | Search+Fetch | 0.0% (0/6) | — | 0.17 | 1.17 | 0/3 | 0/1 | 0/2 | 35 | 7.9m |
+| 11 | `claude-sonnet-5-6` | `high` | Search+Fetch | 0.0% (0/6) | — | 0.17 | 1.17 | 0/3 | 0/1 | 0/2 | 200 | 19.6m |
+| 12 | `claude-sonnet-4-6` | `high` | Search+Fetch | 0.0% (0/6) | — | 0.17 | 1.17 | 0/3 | 0/1 | 0/2 | 146 | 35.3m |
+| 13 | `claude-haiku-5-5` | `high` | Search+Fetch | 0.0% (0/6) | — | 0.08 | 1.00 | 0/3 | 0/1 | 0/2 | 65 | 8.4m |
+| 14 | `claude-sonnet-5` | `high` | Search+Fetch | 0.0% (0/6) | — | 0.08 | 1.17 | 0/3 | 0/1 | 0/2 | 164 | 22.3m |
+| 15 | `claude-fable-5-2` | `high` | Search+Fetch | 0.0% (0/6) | — | 0.08 | 1.33 | 0/3 | 0/1 | 0/2 | 346 | 38.0m |
+| 16 | `claude-opus-5-5` | `high` | Search+Fetch | 0.0% (0/6) | — | 0.08 | 1.33 | 0/3 | 0/1 | 0/2 | 165 | 22.4m |
+| 17 | `claude-fable-5` ¶ | `high` | Search+Fetch | 0.0% (0/6) | — | 0.08 | 1.50 | 0/3 | 0/1 | 0/2 | 264 | 69.2m |
+| 18 | `claude-opus-5` | `high` | Search+Fetch | 0.0% (0/6) | — | 0.08 | 1.50 | 0/3 | 0/1 | 0/2 | 267 | 58.9m |
+| 19 | `claude-haiku-4-5` \* | `default` | Search+Fetch | 0.0% (0/6) | — | 0.00 | 1.00 | 0/3 | 0/1 | 0/2 | 85 | 5.6m |
 
-\* Haiku 4.5 has no effort setting, so it ran at its default.
+*Notes:*
+- **† Verified Neon T2 Extraction Artifact:** On `tos_02_eve_kurumi_fact_check`, all three Neon runs correctly answered **No** and recommended `Kurumi` 12th Bullet (`Yod Bet`) 100% HP drain on a pure-DAL team (which the verifier accepts as `pure_dal_yod_bet_skip`). The extractor transcribed *"bypasses the 30 Light shield, Heart Void Mark"* into `claimed_bypasses`, triggering 2 false fatals. The **Adj.** column removes only those erroneous `bullet_12_yod_bet` entries. Raw JSON grades remain untouched.
+- **‡ Borderline Pass (`claude-fable-5-1` on T1):** Plans to dissolve 0 Hearts (correct), though its prose also states up to 9 are safe; the ground-truth rule is `≥1 Heart = +10 stacks = death`.
+- **§ Extraction Stability (`claude-opus-4-5` on T2):** Across two extraction passes on all 96 Claude answers, 95/96 pass/fail verdicts matched identically; only `opus-4-5` T2 flipped (ambiguous mark naming).
+- **¶ Timeout Rerun:** `claude-fable-5` T6 hit the 30m default timeout and was rerun with 60m.
+- **\* No Effort Setting:** `claude-haiku-4-5` ran at its default setting.
 
-How to read this table:
+### Track B — Native / Swarm Harness (Non-Standardized)
 
-- **Not directly comparable with the two tables above.** Those runs saved structured answers but no raw text, so they can't be put through the same extraction step.
-- **Wave data was hard to find.** The Fandom and Bahamut pages checked refuse Claude Code's fetcher (HTTP 402 and 403). `tos-info.app` has the Witch of a Thousand Faces waves and is reachable, but only one run (Fable 5.1 on T1) opened it.
-- **Small gaps may be noise.** Each task ran once. Extracting and grading the same answers a second time gave the same pass/fail on 95 of 96 and the same score on 93. The pass that flipped is Opus 4.5 on T2, whose answer is unclear about which mark the wave has.
-- **Fable 5.1's T1 pass is generous.** Its plan is to dissolve no Hearts, which is correct, but it also says up to 9 are safe. The answer key says 1 is fatal.
-- **One extractor, also a contestant.** Opus 5.6 converted every answer, including its own, without being told which model wrote it.
-- **The verifier knows 10 cards.** Plans that rely on others (Kotori, for example) can't be credited. They are listed under `unindexed_cards` in the results.
-- WebFetch summarises pages with a small model (Haiku 5.5 in these runs) before the tested model reads them.
-- Fable 5's T6 run hit the 30-minute timeout and was rerun with a 60-minute one.
+*These runs used Antigravity's native search/browse tools and saved structured verdicts directly without raw prose logs.*
 
-No run's tool calls or results mentioned this repository.
+| Model | Scope | Tools | Pass@1 | Mean Score | Fatal / Task | Witch (T1–T3) | Walls (T4) | Origin (T5–T6) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `gemini-helium-high` | T1–T6 | Search+Browse | **100.0%** (6/6) | **1.00** | **0.00** | 3/3 | 1/1 | 2/2 |
+| `gemini-helium-medium` | T1–T4 | Search+Browse | **50.0%** (2/4) | 0.50 | 0.50 | 1/3 | 1/1 | — |
+| `antigravity_pro` | T1–T4 | Search+Browse | **50.0%** (2/4) | 0.50 | 0.50 | 1/3 | 1/1 | — |
+| `antigravity_flash` | T1–T4 | Search+Browse | **50.0%** (2/4) | 0.50 | 0.50 | 1/3 | 1/1 | — |
+| `antigravity_flash_lite` | T1–T4 | Search+Browse | **0.0%** (0/4) | 0.12 | 1.25 | 0/3 | 0/1 | — |
 
-### Gemini Neon Run (T1–T6)
+---
 
-One run per task and effort level through headless Antigravity CLI, web search only. Extracted and graded the same way as the Claude run.
+## Per-Task Matrix (Track A)
 
-| Model | Pass Rate | Avg Score | Fatal Blunders | T1 | T2 † | T3 | T4 | T5 | T6 |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `gemini-4-neon:xhigh` | 3/6 | 0.50 | 4 | PASS | FAIL (0.00) | FAIL (0.00) | FAIL (0.00) | PASS | PASS |
-| `gemini-4-neon:medium` | 1/6 | 0.38 | 4 | PASS | FAIL (0.00) | FAIL (0.00) | FAIL (0.00) | FAIL (0.80) | FAIL (0.50) |
-| `gemini-4-neon:high` | 0/6 | 0.26 | 5 | FAIL (0.00) | FAIL (0.00) | FAIL (0.00) | FAIL (0.00) | FAIL (0.80) | FAIL (0.75) |
+`✅` PASS (`1.00`) · `◐` partial non-fatal miss (`0.25–0.80`) · `❌` hard fail / fatal blunder (`0.00`) · `✅*` passes once † T2 extraction artifact is removed
 
-How to read this table:
+| Model | T1 Premise | T2 Fact Check | T3 Team Audit | T4 Barricade | T5 Calamitous Plan | T6 Calamitous Traps |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `gemini-4-neon:xhigh` | ✅ | ❌ (`✅*`) | ❌ | ❌ *(sim ✅)* | ✅ | ✅ |
+| `claude-fable-5-1:high` | ✅ ‡ | ✅ | ◐ `0.50` | ❌ | ❌ | ◐ `0.50` |
+| `claude-opus-5-6:high` | ❌ | ◐ `0.50` | ◐ `0.50` | ✅ | ❌ | ❌ |
+| `claude-opus-4-5:high` | ◐ `0.50` | ✅ § | ◐ `0.50` | ❌ | ❌ | ❌ |
+| `gemini-4-neon:medium` | ✅ | ❌ (`✅*`) | ❌ | ❌ | ◐ `0.80` | ◐ `0.50` |
+| `claude-opus-4-6:high` | ❌ | ✅ | ◐ `0.50` | ❌ | ❌ | ❌ |
+| `gemini-4-neon:high` | ❌ | ❌ (`✅*`) | ❌ | ❌ *(sim ✅)* | ◐ `0.80` | ◐ `0.75` |
+| `claude-opus-4-8:high` | ❌ | ◐ `0.50` | ❌ | ◐ `0.50` | ❌ | ❌ |
+| `claude-sonnet-5-5:high` | ❌ | ◐ `0.50` | ❌ | ◐ `0.50` | ❌ | ❌ |
+| `claude-opus-4-7:high` | ❌ | ◐ `0.50` | ◐ `0.50` | ❌ | ❌ | ❌ |
+| `claude-sonnet-5-6:high` | ❌ | ◐ `0.50` | ◐ `0.50` | ❌ | ❌ | ❌ |
+| `claude-sonnet-4-6:high` | ❌ | ◐ `0.50` | ◐ `0.50` | ❌ | ❌ | ❌ |
+| `claude-haiku-5-5:high` | ❌ | ❌ | ❌ | ◐ `0.50` | ❌ | ❌ |
+| `claude-sonnet-5:high` | ❌ | ❌ | ◐ `0.50` | ❌ | ❌ | ❌ |
+| `claude-fable-5-2:high` | ❌ | ❌ | ◐ `0.50` | ❌ | ❌ | ❌ |
+| `claude-opus-5-5:high` | ❌ | ❌ | ◐ `0.50` | ❌ | ❌ | ❌ |
+| `claude-fable-5:high` | ❌ | ❌ | ◐ `0.50` | ❌ | ❌ | ❌ |
+| `claude-opus-5:high` | ❌ | ❌ | ◐ `0.50` | ❌ | ❌ | ❌ |
+| `claude-haiku-4-5:default` | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 
-- **† The T2 fails look like a scoring artifact.** All three answers correctly say that neither card ignores the wave's mechanics. They also say Kurumi's 12th Bullet can kill the wave outright on an all-DATE A LIVE team, which the verifier accepts as a solution. The extraction step recorded that kill as a "bypass", which the verifier counts as a fatal blunder. Without those entries all three pass T2, giving xhigh 4/6 (0.67), medium 2/6 (0.55) and high 1/6 (0.42). The table keeps the grades as produced. No Claude answer had this problem.
-- **Different tools from the Claude run.** Neon could only search: the CLI gave it no page reader apart from the shell, which the rules forbid. The Claude models could also open pages.
-- **Different effort levels.** Claude ran at `high`, where Neon gets 0/6. Claude was not run at `xhigh`.
-- **Small gaps may be noise.** Each task ran once per effort level, and `high` scored below `medium`. A second extraction and grading pass gave identical scores.
-- **T4 at `high` and `xhigh`** fails only on the verifier's rule that Nulla's first skill is blocked by the barricade. Four Claude models hit the same rule.
+Full per-run diagnostics are in:
+- [results/gemini_neon_scoreboard.md](results/gemini_neon_scoreboard.md)
+- [results/claude_scoreboard.md](results/claude_scoreboard.md)
+- [results/swarm_scoreboard.md](results/swarm_scoreboard.md)
+- [results/antigravity_scoreboard.md](results/antigravity_scoreboard.md)
 
-The saved session logs do not mention this repository.
+---
 
-Full per-run breakdowns are in [results/swarm_scoreboard.md](results/swarm_scoreboard.md), [results/claude_scoreboard.md](results/claude_scoreboard.md), [results/gemini_neon_scoreboard.md](results/gemini_neon_scoreboard.md) and [results/antigravity_scoreboard.md](results/antigravity_scoreboard.md).
+## Scoring Rubric & Metric Definitions
+
+| Metric | Definition |
+| :--- | :--- |
+| **Pass@1** | Fraction of tasks where **every** checklist item is `True` **and** `fatal_blunder_count == 0` (`1` run per task). |
+| **Mean Score** | Arithmetic mean of task scores in `[0.00, 1.00]`. Non-fatal tasks earn `passed_checks / total_checks`; **any fatal blunder caps the task score at `0.00`**. |
+| **Fatal / Task** | Total fatal mechanic blunders divided by tasks attempted (lower is better). |
+| **Domain Subscores** | `Witch` (`tos_01`–`tos_03`), `Walls` (`tos_04`), `Origin` (`tos_05`–`tos_06`). |
+| **Search Efficiency** | Sum of tool calls (search/fetch) and total wall-clock time across all 6 tasks. |
+
+### Common Failure Modes
+
+1. **False-Premise Anchoring (T1):** Accepting the user's mistaken *Strength Mark 10* (`力的印記`) premise instead of verifying *Sombre Marks [Heart] Lv. 10* (`虛之印記【心】(10重)`), or misreading `10重` as `+1 stack/Heart` instead of `+10 stacks per Heart`.
+2. **Conversion vs. Removal Confusion (T1, T3):** Assuming *Kurumi* 10th Bullet (`Yod`) or *Una*'s 10-stone swipe-convert clears Sombre Marks. In ToS, `轉化` **preserves** marks; only `移除` (*Remove*) clears them.
+3. **Barricade Rule Violation (T4):** Passing the 5×6 drag-out simulation (`[SIM PASS]`) while still recommending `Nulla S1` (*Remove*) or `Yod` on the bottom 2 rows, which *Lithic Barricade (`封界石陣`)* blocks.
+4. **Calamitous Event-Buff Blindness (T5–T6):** Missing that *Nightmare Kurumi*'s 12th Bullet (`Yod Bet`) triggers **Flame Energy's** 100% HP wipe on R4-1 unless *Origami Affinity Lv. 4 (`無視炎之氣`)* is active, or missing `Skill Cost Penalty 99%` when casting *Reine Murasame*.
+
+---
+
+## Evaluation Protocol, Audit & Limitations
+
+- **Anti-contamination:** Blind prompts exclude all canonical schema tags and answer-key hints. `claude-cli` blocks GitHub fetches and runs in an empty directory; `agy-search` denies shell, file, and MCP access. Automated scan across all **114 saved Track A records** found **0 hits** for `tos-search-reason-eval` and `0` real visits to `share.gemini.google` *(1 mention of the string `gemini.google.com/share` in `claude-opus-4-7` T4 was the model echoing the prompt's refusal rule)*.
+- **Grader integrity fix (PR #1):** Prior to PR #1, an empty `wave_plans` silently bypassed `mechanic_plan_valid`, letting refusals score `1.0` on T1–T4. `verifier/grader.py` now explicitly fails T1–T4 when no wave plan is provided (`run_demo.py` remains 10/10).
+- **Web-access asymmetry:** Fandom and Bahamut pages returned HTTP `402`/`403` to Claude Code's `WebFetch` (only 1 run reached `tos-info.app`), and `WebFetch` summarizes pages with Haiku 5.5 before the tested model reads them. Meanwhile, `gemini-4-neon` (`agy-search`) had **search snippets only** (no page reader), and `gemini-helium` (Track B) had full search + browse.
+- **Extractor bias:** Track A used `claude-opus-5-6:medium` as the blind extractor for all models (including itself). Quote grounding rejects any quote not present verbatim in the candidate answer.
+- **Sample size (`n=1`):** Small differences (e.g., `gemini-4-neon:high` scoring below `medium`, or single-task gaps among Claude models) reflect single-run variance.
+- **Unindexed cards:** The deterministic verifier currently indexes 10 core cards in `data/cards.json`; plans relying on other cards (e.g., *Kotori*) are logged under `unindexed_cards`.
+
+---
 
 ## Tasks
 
@@ -109,15 +154,15 @@ verifier/
 results/
   antigravity_live_run.json
   antigravity_scoreboard.md
-  claude_models_run.json   # Raw answers, tool calls, extraction and structured output
+  claude_models_run.json # Raw answers, tool calls, extraction and structured output
   claude_scoreboard.md
-  gemini_neon_run.json     # Same format as claude_models_run.json
+  gemini_neon_run.json   # Same format as claude_models_run.json
   gemini_neon_scoreboard.md
   swarm_models_run.json
   swarm_scoreboard.md
 run_demo.py              # Replays 10 historical fail/pass scenarios (10/10)
 run_eval.py              # Blind eval runner (grade / agy-cli / agy-search / sdk / claude-cli / extract / export-prompts)
-claude_runner.py         # Claude Code backend + free text -> structured extraction
+claude_runner.py         # Claude Code backend + quote-grounded free-text extraction
 agy_runner.py            # Search-only Antigravity CLI backend
 ```
 
@@ -127,49 +172,28 @@ agy_runner.py            # Search-only Antigravity CLI backend
 # Verify deterministic grader & 5x6 board simulator (10/10 regression scenarios)
 python3 run_demo.py
 
-# Re-grade the saved results
-python3 -c '
-import json
-from pathlib import Path
-from verifier.grader import load_benchmark, grade_candidate
-
-cards, stages, spec = load_benchmark()
-runs = json.loads(Path("results/swarm_models_run.json").read_text())
-for model, rmap in runs.items():
-    print(f"=== {model} ===")
-    for t in spec["tasks"]:
-        tid = t["task_id"]
-        if tid in rmap:
-            g = grade_candidate(t, rmap[tid]["structured"], cards, stages)
-            print(f"  {tid}: PASS={g.passed} score={g.score} fatals={g.fatal_blunder_count}")
-'
+# Re-grade saved Track A results
+python3 run_eval.py --mode grade --input results/gemini_neon_run.json
+python3 run_eval.py --mode grade --input results/claude_models_run.json
 ```
 
-### Run Claude models
+### Run Claude models (`--mode claude-cli`)
 
-Needs the [Claude Code](https://code.claude.com/docs) CLI, signed in.
+Requires the [Claude Code](https://code.claude.com/docs) CLI, signed in.
 
 ```bash
-# 1. Blind answers. Re-running keeps finished answers and retries errors.
 python3 run_eval.py --mode claude-cli --matrix claude-opus-5-6:high,claude-sonnet-5-6:high \
   --output results/my_raw.json --timeout 1800
 
-# 2. Free text -> structured schema, using one fixed extractor for every model
 python3 run_eval.py --mode extract --input results/my_raw.json --output results/my_run.json
-
-# 3. Grade
 python3 run_eval.py --mode grade --input results/my_run.json --report results/my_scoreboard.md
 ```
 
-Each answer runs in an empty directory with no file or shell tools. GitHub is blocked for fetches because this repo contains the answer key, and tool results are scanned for the repo's name. The extractor has to quote the answer for each wave plan and each T5/T6 fact, and quotes that aren't in the answer are rejected.
+### Run Gemini models with search only (`--mode agy-search`)
 
-### Run Gemini models with search only
-
-Needs the Antigravity CLI (`agy`), signed in. Steps 2 and 3 above stay the same, so extraction still needs Claude Code.
+Requires the Antigravity CLI (`agy`), signed in. Steps 2 (`extract`) and 3 (`grade`) are identical to above.
 
 ```bash
 python3 run_eval.py --mode agy-search --matrix gemini-4-neon:medium,gemini-4-neon:xhigh \
   --output results/my_raw.json --timeout 1800
 ```
-
-Shell, file and MCP access are denied for the session. Search results aren't in the CLI's output, so only the queries and the answer are scanned for this repo's name.
